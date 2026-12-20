@@ -1,12 +1,12 @@
-# Four-Quail Coop
+# Ten-Quail Coop
 
-Interactive 3D build model of an outdoor quail coop for four birds. It's a 4′-wide, 2′-deep box on a stand under a steel shed roof that rests on its back edge, with a sleeping box at one end and two front doors (mesh for the run, plywood for the box).
+Interactive 3D build model of an outdoor quail coop for up to ten birds. It's a 68″-wide (about 6′ with the legs), 2′-deep box on a stand under a steel shed roof that rests on its back edge, with a 35″ × 21″ sleeping box at one end (just over 5 sq ft, ½ sq ft per bird for ten) and two front doors (mesh for the run, plywood for the box).
 
 - **Outdoor coop** (`#rim`): built in this order:
-  1. **Floor:** a 48″ × 24″ frame of 2×2s with two 2×2 joists, covered with hardware cloth.
+  1. **Floor:** a 68″ × 24″ frame of 2×2s with three 2×2 joists, covered with hardware cloth.
   2–3. **Walls:** the front and back are built flat as 2×2 plate-and-stud walls (bottom plate, top plate, 15″ studs, all 2×2), stood on the floor frame and screwed down. The end walls are built flat the same way and screwed between them, and a top cross plate goes over the divider.
   3. **Divider:** plywood screwed to the middle studs, stopping ½″ behind the front so the box door closes against it.
-  4. **Walls:** hardware cloth over the whole top and the run's end and back; plywood over the 18″ sleeping box's back and end.
+  4. **Walls:** hardware cloth over the whole top and the run's end and back; plywood over the sleeping box's back and end.
   5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims.
   6. **Roof:** steel on two square 2×2 purlins lying on the leg tops, which are cut at 15° (no table saw needed). The back purlin's low edge rests on the box's back top rail. There are no rafters or roof rails.
   7. **Doors:** both doors hinge along the bottom onto the front rim and drop open. Each is held shut by a 3″ barrel bolt at its top outer corner, and there are no door stops.
