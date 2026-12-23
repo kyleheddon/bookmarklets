@@ -9,7 +9,7 @@ Interactive 3D build model of an outdoor quail coop for up to ten birds. It's a 
   2–3. **Walls:** the front and back are built flat as 2×2 plate-and-stud walls (bottom plate, top plate, 15″ studs, all 2×2), stood on the floor frame and screwed down. The end walls are built flat the same way and screwed between them, and a top cross plate goes over the divider.
   3. **Divider:** plywood screwed to the middle studs, stopping ½″ behind the front so the box door closes against it.
   4. **Walls:** hardware cloth over the whole top and the run's end and back; plywood over the sleeping box's back and end.
-  5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims. On the sleeping-box end the plywood holds the legs ½″ off the rim, so a ½″ plywood spacer goes behind the foot of each side brace to keep the brace lined up under the rim.
+  5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims. On the sleeping-box end the plywood holds the legs ½″ off the rim, so a ½″ plywood spacer goes behind the foot of each side brace to keep the brace lined up under the rim. The back legs go on with the coop lying on its front, and the front legs with it lying on its back.
   6. **Roof:** steel on two square 2×2 purlins lying on the leg tops, which are cut at 15° (no table saw needed). The back purlin's low edge rests on the box's back top rail. There are no rafters or roof rails.
   7. **Doors:** both doors hinge along the bottom onto the front rim and drop open. Each is held shut by a 3″ barrel bolt at its top outer corner, and there are no door stops.
 
@@ -25,6 +25,8 @@ Open `index.html` in a browser. You can drag to rotate the model, open the doors
 - **Wide or deep coops** get extra parts: a floor joist every 18″ or less, a back stud and top cross plate every 36″ or less, and a third hinge on doors over 42″. The roof keeps its 15° slope at any depth.
 - **Steps** are `[title, g => ({marks, does}), key]`. `does` is the numbered list: `[short title, [details], [animation phases]]`.
 - **Animation phases** are names like `fl.joists`. In `buildCoop`, `an([phase, from, group], [phase, group])` tags the parts and screws that follow, and `mv(phase, group, seconds, pose)` moves a whole group, such as a wall being stood up. Every part and screw in a step that animates needs a tag, and every tag has to appear in that step's `does`.
+- **Turning the whole coop** is a move of group `'*'`: its pose gives the turn, height and shift of the whole model (`setHold`), as in the legs step. The wide view is worked out again for each way the coop lies.
+- **The camera** is worked out, not typed in. It starts from the step's own angle in `STEP_VIEWS`. All the screws of one phase go in left to right while the camera slides along with them in a straight line. `planShots` only adds another angle for screws that cannot be seen from there, and picks the plan that turns the camera least. After changing parts, poses or angles, check that every screw is still on screen and unblocked while it goes in, and that the camera does not swing back and forth.
 
 ## Checklist for changes (for AI assistants and reviewers)
 
