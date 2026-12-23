@@ -1,0 +1,14 @@
+// The Worker that answers at build.kyleheddon.com: static files only, one folder per
+// build guide. The deploy workflow fills public/ (see build-site/README.md).
+{
+  "name": "build-site",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "build.kyleheddon.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    // quail-hutch/index.html is served at /quail-hutch, with no trailing slash
+    "html_handling": "drop-trailing-slash"
+  }
+}
