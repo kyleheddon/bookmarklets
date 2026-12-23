@@ -25,7 +25,7 @@ Open `index.html` in a browser. You can drag to rotate the model, open the doors
 - **Wide or deep coops** get extra parts: a floor joist every 18″ or less, a back stud and top cross plate every 36″ or less, and a third hinge on doors over 42″. The roof keeps its 15° slope at any depth.
 - **Steps** are `[title, g => ({marks, does}), key]`. `does` is the numbered list: `[short title, [details], [animation phases]]`.
 - **Animation phases** are names like `fl.joists`. In `buildCoop`, `an([phase, from, group], [phase, group])` tags the parts and screws that follow, and `mv(phase, group, seconds, pose)` moves a whole group, such as a wall being stood up. Every part and screw in a step that animates needs a tag, and every tag has to appear in that step's `does`.
-- **The camera** is worked out, not typed in. For each lot of screws, staples or sheets, `clearView` tries angles all round and picks one where nothing blocks the view; screws that cannot be seen from there get a shot of their own, and the camera travels along when they are spread out. After changing parts or poses, check that every screw is still on screen and unblocked while it goes in.
+- **The camera** is worked out, not typed in. It starts from the step's own angle in `STEP_VIEWS`. All the screws of one phase go in left to right while the camera slides along with them in a straight line. `planShots` only adds another angle for screws that cannot be seen from there, and picks the plan that turns the camera least. After changing parts, poses or angles, check that every screw is still on screen and unblocked while it goes in, and that the camera does not swing back and forth.
 
 ## Checklist for changes (for AI assistants and reviewers)
 

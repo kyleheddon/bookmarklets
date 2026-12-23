@@ -1597,14 +1597,13 @@ function buildAnim(i){
         rest.forEach((m,j)=>{ const kind=kindOf(m.userData), dur={roll:1.5,staples:1.1,mark:0.25,part:0.8}[kind], gap=kind==='roll'||kind==='staples'?0:Math.min({mark:0.2,part:0.14}[kind],1.5/rest.length);
           items.push({m,kind,t0:t+j*gap,dur}); end=Math.max(end,t+j*gap+dur); });
         if(end>t) t=end+0.15; }
-      /* screws: one shot for each lot that can be seen from the same side, moving along with the driving when they are spread out */
-      [...new Set(scr.map(m=>m.userData.grp))].forEach(g=>{
-        let left=scr.filter(m=>m.userData.grp===g);
-        while(left.length){ anim.t=t; const G=poseAnim(), sh=clearView(left.flatMap(m=>spots(m,G)),view,true), n=sh.seen.length;
-          t=shoot(sh.view,t,0.7); const v=sh.view, run=Math.max(Math.min(1.6,0.16*(n-1)),v.span/42);
-          sh.seen.forEach((q,j)=>items.push({m:q.m,kind:'screw',t0:t+(v.path?run*v.cum[v.list.indexOf(q)]/v.span:n>1?run*j/(n-1):0),dur:0.6}));
-          if(sh.view.span) Object.assign(shots[shots.length-1],{from:t+0.2,run});
-          t+=run+0.75; left=left.filter(m=>!sh.seen.some(q=>q.m===m)); } }); });
+      /* screws go in from left to right; when they are spread out the camera keeps its angle and slides along with them. Only the ones that cannot be seen from there get another shot */
+      if(scr.length){ anim.t=t; const G=poseAnim();
+        planShots(scr.flatMap(m=>spots(m,G)),key0==='mesh'?view:wide,view).forEach(sh=>{ const n=sh.seen.length, v=sh.view;
+          t=shoot(v,t,0.7); const run=v.path?v.cum[n-1]:Math.min(1.6,0.16*(n-1));
+          sh.seen.forEach((q,j)=>items.push({m:q.m,kind:'screw',t0:t+(v.path?v.cum[j]:n>1?run*j/(n-1):0),dur:0.6}));
+          if(v.span) Object.assign(shots[shots.length-1],{from:t+0.2,run});
+          t+=run+0.75; }); } });
     if(t===t0) t+=1.6;   /* nothing to show: leave time to read it */
     subs.push({title,t0,t1:t}); t+=0.35; });
   t=shoot(wide,t,0.7);
@@ -1628,29 +1627,43 @@ function frameSpots(list,dir,follow){
   const right=new THREE.Vector3(0,1,0).cross(dir).normalize(), up=dir.clone().cross(right).normalize(), H=Math.max(1,stage.clientHeight);
   const vb=document.querySelector('.viewbar'), inset=vb?vb.offsetHeight+14:0, cap=48, ty=Math.tan(camera.fov*Math.PI/360), tx=ty*camera.aspect, tyu=ty*Math.max(0.4,(H-inset-cap)/H), WIN=Math.max(18,Math.min(34,22*camera.aspect));
   const ext=v=>{ const a=list.map(q=>q.p.dot(v)); return [Math.min(...a),Math.max(...a)]; }, [x0,x1]=ext(right), [y0,y1]=ext(up), [z0,z1]=ext(dir);
-  const tall=WIN*0.8, travel=follow&&(x1-x0>WIN||y1-y0>tall), sx=travel?Math.min(x1-x0,WIN*0.6):x1-x0, sy=travel?Math.min(y1-y0,tall*0.5):y1-y0, d=Math.max((sx/2+5)/tx,(sy/2+5)/tyu)+(travel?0:(z1-z0)/2);
+  const travel=follow&&x1-x0>WIN, order=list.map(q=>({q,x:q.p.dot(right),y:q.p.dot(up),z:q.p.dot(dir)})).sort((a,b)=>a.x-b.x), sorted=order.map(o=>o.q);
+  /* the straight line through the spots that a sliding camera keeps to, and how far any of them sit off it */
+  const line=k=>{ const n=order.length, mx=order.reduce((a,o)=>a+o.x,0)/n, my=order.reduce((a,o)=>a+o[k],0)/n, b=order.reduce((a,o)=>a+(o.x-mx)*(o[k]-my),0)/Math.max(1e-6,order.reduce((a,o)=>a+(o.x-mx)**2,0));
+    const f=x=>my+b*(x-mx), e=order.map(o=>o[k]-f(o.x)), lo=Math.min(...e), hi=Math.max(...e); return {f:x=>f(x)+(lo+hi)/2,half:(hi-lo)/2}; }, ly=travel&&line('y'), lz=travel&&line('z');
+  const sx=travel?WIN*0.6:x1-x0, d=Math.max((sx/2+5)/tx,((travel?ly.half:(y1-y0)/2)+5)/tyu)+(travel?lz.half:(z1-z0)/2);
   const at=(x,y,z)=>new THREE.Vector3().addScaledVector(right,x).addScaledVector(up,y-(d*ty/H)*(inset-cap)).addScaledVector(dir,z);
-  if(!travel) return {c:at((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),dir,d,span:0,list};
-  /* row by row, back and forth, like mowing a lawn */
-  const rows=[]; list.map(q=>({q,x:q.p.dot(right),y:q.p.dot(up),z:q.p.dot(dir)})).sort((a,b)=>b.y-a.y).forEach(o=>{ const row=rows.find(w=>Math.abs(w[0].z-o.z)<3&&w.some(k=>Math.abs(k.y-o.y)<4&&Math.abs(k.x-o.x)<14)); row?row.push(o):rows.push([o]); });
-  const order=rows.flatMap((w,i)=>w.sort((a,b)=>i%2?b.x-a.x:a.x-b.x)), path=order.map(o=>at(o.x,o.y,o.z)), cum=[0]; for(let i=1;i<path.length;i++) cum.push(cum[i-1]+path[i].distanceTo(path[i-1])+0.5);
-  return {c:path[0],path,cum,dir,d,span:cum[cum.length-1],list:order.map(o=>o.q)};
+  if(!travel) return {c:at((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),dir,d,span:0,list:sorted};
+  /* one straight slide from left to right. cum: when each one goes in, in seconds from the start of the slide */
+  const path=order.map(o=>at(o.x,ly.f(o.x),lz.f(o.x))), cum=[0]; for(let i=1;i<order.length;i++) cum.push(cum[i-1]+Math.max(0.12,(order[i].x-order[i-1].x)/32));
+  return {c:path[0],path,cum,dir,d,span:cum[cum.length-1],list:sorted};
+}
+/* The shots for one lot of screws. Either everything in one slide with extra shots for what it misses, or the left half and then the right half: whichever moves the camera less */
+function planShots(list,home,from){
+  const greedy=l=>{ const out=[]; while(l.length){ const sh=clearView(l,home,true); out.push(sh); l=l.filter(q=>!sh.seen.includes(q)); } return out; };
+  const a=greedy(list); if(a.length<2) return a;
+  const right=new THREE.Vector3(0,1,0).cross(home.dir).normalize(), x=q=>q.p.dot(right), o=list.slice().sort((p,q)=>x(p)-x(q)); let k=1; for(let i=1;i<o.length;i++) if(x(o[i])-x(o[i-1])>x(o[k])-x(o[k-1])) k=i;
+  const b=[...greedy(o.slice(0,k)),...greedy(o.slice(k))];
+  const cost=p=>{ let c=0, d=from.dir, end=-1e9; p.forEach(sh=>{ c+=25+d.angleTo(sh.view.dir)*57; d=sh.view.dir; const xs=sh.seen.map(x); if(Math.min(...xs)<end-6) c+=40; end=Math.max(...xs); }); return c; };   /* going back to the left counts against a plan */
+  return cost(b)<cost(a)?b:a;
 }
 function clearView(list,prev,follow){
   holder.updateMatrixWorld(true);
   const solid=current.parts.filter(m=>m.visible&&/^(framing|sheathing|doors|roofing|hardware)$/.test(m.userData.layer));
   const some=list.length>40?list.filter((_,i)=>i%Math.ceil(list.length/40)===0):list, o=new THREE.Vector3(), eye=new THREE.Vector3(), way=new THREE.Vector3();
   /* checked from where the camera will really be when that one goes in */
-  const sees=(q,v)=>{ if(q.n.dot(v.dir)<0.2) return false;
+  const sees=(q,v)=>{ if(q.n.dot(v.dir)<(follow?-0.8:0.2)) return false;   /* a screw can come in from the far side, as long as it shows while it does */
     eye.copy(v.c).addScaledVector(v.dir,v.d); if(v.path) eye.add(v.path[v.list.indexOf(q)]).sub(v.c);
-    for(const k of [0.25,q.len*0.7]){ o.copy(q.p).addScaledVector(q.n,k); way.copy(eye).sub(o); eyeRay.far=way.length(); eyeRay.set(o,way.normalize()); if(eyeRay.intersectObjects(solid,false).length) return false; } return true; };
+    for(const k of follow?[q.len*0.4,q.len*0.9]:[0.25,q.len*0.7]){ o.copy(q.p).addScaledVector(q.n,k); way.copy(eye).sub(o); eyeRay.far=way.length(); eyeRay.set(o,way.normalize()); if(eyeRay.intersectObjects(solid,false).length) return false; } return true; };
   let best=null;
-  for(const el of [-0.3,0.05,0.35,0.65,0.95,1.2]) for(let k=0;k<20;k++){ const az=k*Math.PI/10+0.15, dir=new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
-    const facing=some.filter(q=>q.n.dot(dir)>=0.2); if(!facing.length) continue;
+  /* the step's own angle, if everything shows from there: then the camera only slides and zooms, and never swings round */
+  { const v=frameSpots(list,prev.dir,follow); if(some.every(q=>sees(q,v))) best={score:9,dir:prev.dir,v}; }
+  if(!best) for(const el of [-0.3,0.05,0.35,0.65,0.95,1.2]) for(let k=0;k<20;k++){ const az=k*Math.PI/10+0.15, dir=new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
+    const facing=follow?some:some.filter(q=>q.n.dot(dir)>=0.2); if(!facing.length) continue;
     const v=frameSpots(facing,dir,follow); if(v.c.y+dir.y*v.d<3) continue;   /* not from under the ground */
     const n=facing.filter(q=>sees(q,v)); if(!n.length) continue;
-    const side=n.reduce((a,q)=>a+(q.n.dot(dir)>0.85||q.n.dot(dir)<0.35?0.6:1),0)/some.length;   /* partly side on is best: both the head and the shank show */
-    const score=side-0.12*dir.angleTo(prev.dir)-(el<0?0.05:0);
+    const side=n.reduce((a,q)=>a+(q.n.dot(dir)>0.85||q.n.dot(dir)<0.35?0.8:1),0)/some.length;   /* partly side on is best: both the head and the shank show */
+    const score=side-0.25*dir.angleTo(prev.dir)-(el<0?0.05:0);
     if(!best||score>best.score) best={score,dir,v}; }
   if(!best) return {view:frameSpots(list,prev.dir,follow),seen:list,blind:true};
   /* close in on the ones that show; moving the camera can hide one or two again, and those wait for the next shot */
@@ -1735,8 +1748,8 @@ function goView(name, instant){
   tween={from:camera.position.clone(), to, tf:controls.target.clone(), t0:performance.now()};
 }
 /* Camera angle for each build step (direction from the coop toward the camera; +z is the front, +y up). */
-const STEP_VIEWS={floor:[0.32,0.62,1], frames:[0.6,0.5,0.85], endwalls:[-0.6,0.5,0.85], divider:[-0.85,0.75,0.55],
-  mesh:[0.8,0.55,0.5], legs:[0.65,0.22,0.8], roof:[0.55,0.75,0.75], doors:[0.2,0.35,1], paint:[0.62,0.4,0.68], place:[0.62,0.3,0.68]};
+const STEP_VIEWS={floor:[0.32,0.62,1], frames:[0.19,0.67,0.72], endwalls:[0.35,0.71,0.61], divider:[-0.85,0.75,0.55],
+  mesh:[0.35,0.71,0.61], legs:[0.01,0.12,0.99], roof:[0.55,0.75,0.75], doors:[0.2,0.35,1], paint:[0.62,0.4,0.68], place:[0.62,0.3,0.68]};
 /* Frame what is showing: from the given angle (or the current one), centre on the visible parts and zoom so their outline fills
    the clear area above the controls along the bottom of the view. */
 function fitVisible(instant, dirIn, only){
