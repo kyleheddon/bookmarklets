@@ -840,29 +840,33 @@ function buildCoop(cfg, ctx){
     /* pressure-treated 2x4 legs outside the two ends, ground to roof */
     const kdS=Math.min(9,(L-2*T)/2);   /* how far the side knee braces reach; shorter on a shallow coop so the two do not meet */
     const LW=3.5, bw=LW*Math.SQRT2;
-    mv('lg.lift','*',1.4,e=>e);   /* the whole box rises from the ground to its final height */
+    /* the whole coop tips onto its front for the back legs, rolls over its top onto its back for the front legs, then stands up. It turns about the middle of the box, and its lowest point always rests on the ground */
+    const roll=(a0,a1,legs)=>{ const cy=(yR0+boxTop)/2, pts=[[yR0,L/2],[boxTop,L/2],[yR0,-L/2-tb],[boxTop,-L/2-tb]]; if(legs>0) pts.push([0,-L/2],[0,LW-L/2],[plane(L),-L/2],[plane(L-LW),LW-L/2]); if(legs>1) pts.push([0,L/2],[0,L/2-LW],[plane(0),L/2]);
+      return e=>{ const a=mix(a0,a1,e)*Math.PI/2, c=Math.cos(a), s=Math.sin(a); return {a,y:-Math.min(...pts.map(([y,z])=>(y-cy)*c-z*s))-cy*c,z:-cy*s}; }; };
+    mv('lg.front','*',1.8,roll(0,1,0)); mv('lg.over','*',2.8,roll(1,3,1)); mv('lg.stand','*',2.2,roll(3,4,2));
     for(const sx of [1,-1]){
       const gx=sx>0?[0,T]:[W-T,W];   /* side knee brace plane: directly under the side rim. On the box end the plywood holds the legs 1/2" off the rim, so a 1/2" spacer fills in behind each brace's foot */
       for(const sz of [1,-1]){
         const lx=sx>0?[-T,0]:[W+tb,W+tb+T], lz=sz>0?[0,LW]:[L-LW,L], yt=rim?(sz>0?plane(0)+T/cosA-T:boxTop):(sz>0?yTF:yTB),   /* rim: front legs up to the front purlin, back legs to the box top */
            xo=sx>0?-T:W+tb+T, dO=sx>0?'-x':'x', it=sx>0?'scr25':'scr3';
-        an(['lg.legs',[-sx*14,0,0]],['lg.s1']);
-        for(const [y,t] of [[yR0-12,''],[yR0-kdS,''],[yR0,fBig(yR0)]]) pencil(ctx,{a:['lg.legs',[-sx*14,0,0]],P:(u,v)=>[xo,u,lz[0]+v],at:y,across:LW,dir:dO,text:sz>0&&sx>0?t:null,lift:[-sx*3,0,-3]});
+        const end=sz>0?'F':'B';   /* the back legs and their braces go on first, then the front ones */
+        an(['lg.legs'+end,[-sx*14,0,0]],['lg.s1'+end]);
+        for(const [y,t] of [[yR0-12,''],[yR0-kdS,''],[yR0,fBig(yR0)]]) pencil(ctx,{a:['lg.legs'+end,[-sx*14,0,0]],P:(u,v)=>[xo,u,lz[0]+v],at:y,across:LW,dir:dO,text:sz>0&&sx>0?t:null,lift:[-sx*3,0,-3]});
         if(rim) P({...fr,name:'Leg (2×4, pressure-treated, top cut at the roof slope)',axis:'x',poly:[[lz[0],0],[lz[1],0],[lz[1],plane(lz[1])],[lz[0],plane(lz[0])]],range:lx,bom:ptl(plane(lz[0]),'2x4')});   /* top cut to the roof slope; the purlin sits on it */
         else B({...fr,name:'Leg (2×4, pressure-treated)',x:lx,y:[0,yt],z:lz,bom:ptl(yt,'2x4')});
         for(const z of (sz>0?[1.2,2.6]:[L-2.6,L-1.2])) for(const y of [yR0+0.75]) sc(it,[xo,y,z],dO);       /* into the side rim */
         for(const y of [yLF+3,(yLF+boxTop)/2,boxTop-3]) sc(it,[xo,y,sz>0?0.75:L-0.75],dO);                        /* into the corner post */
         /* front/back knee brace: in the plane of the front or back rim, from the leg up to the rim's underside */
         { const kd=12, v1=yR0, a=v1-kd, u0=sx>0?0:W+tb, s1=sx, face=sz>0?0:L, n=[0,0,sz>0?-1:1];
-          an(['lg.b1',[0,-9,-sz*5]],['lg.s2']);
+          an(['lg.b1'+end,[0,-9,-sz*5]],['lg.s2'+end]);
           P({...fr,name:'Knee brace (2×4, 45°, pressure-treated)',axis:'z',poly:[[u0,a],[u0+s1*kd,v1],[u0+s1*(kd-bw),v1],[u0,a+bw]],range:sz>0?[0,T]:[L-T,L],bom:ptl(kd*Math.SQRT2,'2x4')});
           sc('scr25',[u0+s1*0.8,a+2.6,face],[s1*0.8,0,n[2]*0.6]);              /* toe-screw into the leg, shallow enough not to come out the back */
           sc('scr25',[u0+s1*(kd-3.7),v1-1.25,face],[0,-0.85,n[2]*0.53]); }                   /* toe-screw up into the rim */
         /* side knee brace: under the side rim, its foot lapping the leg's inside face, its top toe-screwed up into the rim */
         { const kd=kdS, v1=yR0, a=v1-kd, u0=sz>0?T:L-T, s1=sz, inner=sx>0?T:W-T, n=[sx>0?1:-1,0,0], lap=LW-T;
-          if(sx<0){ an(['lg.sp',[0,-7,0]]);
+          if(sx<0){ an(['lg.sp'+end,[0,-7,0]]);
             P({mat:'ply',layer:'framing',name:'Brace spacer (box end)',axis:'x',poly:[[u0,a],[u0+s1*lap,a+lap],[u0+s1*lap,a+lap+bw],[u0,a+bw]],range:[W,W+tb],bom:{k:'ply',th:tb,w:lap,h:lap+bw}}); }
-          an(['lg.b2',[sx*5,-8,0]],['lg.s3']);
+          an(['lg.b2'+end,[sx*5,-8,0]],['lg.s3'+end]);
           P({...fr,name:'Knee brace (2×4, 45°, pressure-treated)',axis:'x',poly:[[u0,a],[u0+s1*kd,v1],[u0+s1*(kd-bw),v1],[u0,a+bw]],range:gx,bom:ptl(kd*Math.SQRT2,'2x4')});
           for(const dv of [1.6,3.6]) sc(it,[xo,a+1.0+dv,u0+s1*1.0],dO);             /* through the leg (and the spacer: 3" there) into the brace's foot */
           sc('scr25',[inner,v1-1.25,u0+s1*(kd-3.7)],[n[0]*0.53,-0.85,0]); }                 /* toe-screw up into the side rim */
@@ -1405,11 +1409,14 @@ MODELS.rim = (()=>{
         how:'Measure up from the foot.'}],
       does:[
         ['Cut the legs and braces',['Leg tops: '+Math.round(g.pitch)+'° across the 3½″ face, sloping down toward the back. Lengths are to the long point.','Braces: 45° at both ends.'],[]],
-        ['Raise the box',['Prop it with the floor rims '+N(g.yR0)+' off the ground. Get a helper.'],['lg.lift']],
-        ['Screw on the legs',['Flush with the front or back, rim on its mark, plumb.','Each leg: 2 screws into the side rim, 3 into the corner stud.','Run end: 2½″ screws. Box end: 3″, to reach through the plywood.'],['lg.legs','lg.s1']],
-        ['Fit the 4 long braces',[N(g.kA)+' each, under the ends of the front and back rims.','Toe-screw both ends with 2½″ screws.'],['lg.b1','lg.s2']],
-        ['Box end only: add the spacers',['The plywood holds these legs '+N(g.tb)+' off the rim. A ½″ plywood spacer behind each short brace fills that gap, so the brace lines up under the rim.','Paint all their edges.'],['lg.sp']],
-        ['Fit the 4 short braces',[N(g.kB)+' each, directly under the side rims, foot against the leg'+' (or its spacer).','2 screws through the leg into the foot: 2½″ on the run end, 3″ on the box end.','Toe-screw the top up into the rim with a 2½″ screw.'],['lg.b2','lg.s3']]]}),'legs'],
+        ['Tip the coop onto its front',['The back now faces up, so the back legs are easy to reach.','Get a helper for this and for every turn after it.'],['lg.front']],
+        ['Screw on the 2 back legs',['Flush with the back, bottom of the floor rim on its mark, square to the rim.','Each leg: 2 screws into the side rim, 3 into the corner stud.','Run end: 2½″ screws. Box end: 3″, to reach through the plywood.'],['lg.legsB','lg.s1B']],
+        ['Fit the 2 long back braces',[N(g.kA)+' each, under the ends of the back rim.','Toe-screw both ends with 2½″ screws.'],['lg.b1B','lg.s2B']],
+        ['Fit the 2 short back braces',[N(g.kB)+' each, directly under the side rims, foot against the leg.','Box end only: first put a ½″ plywood spacer behind the brace. The plywood holds these legs '+N(g.tb)+' off the rim, and the spacer fills that gap. Paint all its edges.','2 screws through the leg into the foot: 2½″ on the run end, 3″ on the box end.','Toe-screw the top up into the rim with a 2½″ screw.'],['lg.spB','lg.b2B','lg.s3B']],
+        ['Roll the coop onto its back',['Go over the top, so the new legs swing through the air and carry no weight.'],['lg.over']],
+        ['Screw on the 2 front legs',['The longer pair. Flush with the front, same marks and screws as the back legs.'],['lg.legsF','lg.s1F']],
+        ['Fit the 4 front braces',['2 long and 2 short, the same way as at the back.','Box end: do not forget the spacer behind the short brace.'],['lg.b1F','lg.s2F','lg.spF','lg.b2F','lg.s3F']],
+        ['Stand it up',['Tip it up onto the feet of the back legs, then set the front legs down.','Check that all four legs are plumb.'],['lg.stand']]]}),'legs'],
     ['Add the roof',g=>({
       does:[
         ['Set the back purlin',['On the back leg tops, flush with the back. Its low edge rests on the box.','3″ screws into each leg, and about every 12″ into the top plate.'],['rf.p1','rf.s1']],
@@ -1562,7 +1569,7 @@ function applyLayers(){ if(!current) return; const ls=M().layerState;
       m.visible = (buildStep>=0 ? m.userData.step<=buildStep : fo) && !(fo && (onDoor||m.userData.staples));
       m.material = buildStep>=0 && m.userData.step===buildStep ? MAT.fastNow : MAT.fast; }
     m.children.forEach(c=>{ if(c.isLineSegments) c.material=(painted&&c.userData.painted)?PAINT_EDGE:EDGE_MAT; }); m.userData.vis=m.visible; });
-  holder.position.y=liftOf(buildStep); if(anim) poseAnim(); dirty=true; }
+  setHold({y:liftOf(buildStep)}); if(anim) poseAnim(); dirty=true; }
 function setDoors(){ if(!current) return; current.pivots.forEach(d=>{ d.p.rotation[d.axis]=d.open*doorT; }); dirty=true; }
 
 /* ---------- ANIMATION: each build step plays its whole sequence, in the order of its list ----------
@@ -1571,13 +1578,15 @@ function setDoors(){ if(!current) return; current.pivots.forEach(d=>{ d.p.rotati
 const STEP_OF={fl:'floor',fr:'frames',ew:'endwalls',dv:'divider',ms:'mesh',lg:'legs',rf:'roof',dr:'doors',paint:'paint'};
 let anim=null;
 /* until the legs go on, the box is built on the ground */
+/* how the whole coop sits: a = turned about its long side, y and z = shift */
+function setHold({a=0,y=0,z=0}){ holder.rotation.x=a; holder.position.set(0,y,z); holder.updateMatrixWorld(true); }
 function liftOf(i){ const k=M().steps.findIndex(st=>st[2]==='legs'); return i>=0&&i<k&&current?-current.g.yR0:0; }
 const clamp01=v=>Math.max(0,Math.min(1,v)), easeOut=e=>1-Math.pow(1-e,3), easeIO=e=>e*e*(3-2*e);
 function buildAnim(i){
   const key0=M().steps[i][2], does=M().steps[i][1](current.g).does, mine=current.parts.filter(p=>p.userData.step===i), items=[], subs=[], shots=[]; let t=0.6;
   /* moves whose turn has not come yet hold their groups where they start */
   const moves=current.moves.filter(v=>STEP_OF[v.key.split('.')[0]]===key0).map(v=>({...v,t0:Infinity}));
-  const wide={...fitVisible(false,STEP_VIEWS[key0],true),wide:true}; let view=wide;
+  const lies=moves.find(v=>v.grp==='*'), wideAt=v=>({...fitVisible(false,STEP_VIEWS[key0],true,v&&v.pose(1)),wide:true}); let wide=wideAt(lies), view=wide;   /* wide: everything in view, however the coop is lying */
   const shoot=(v,at,lead)=>{ if(v===view&&shots.length) return at; shots.push({...v,t0:at,lead}); view=v; return at+lead; };
   shoot(wide,0,0.6);
   anim={i,items,moves,subs,shots,t:0};   /* poseAnim() works on this while the timeline is being laid out, so each camera angle is judged against what is really in place by then */
@@ -1589,7 +1598,7 @@ function buildAnim(i){
       /* parts and moves: from the step's own angle, except sheets and staples, which are watched from the side they go on */
       if(rest.length||!scr.length){
         if(facing.length){ anim.t=t; const G=poseAnim(), sh=clearView(facing.flatMap(m=>spots(m,G)),view,false); t=shoot(sh.view,t,0.7); }
-        else t=shoot(wide,t,0.6);
+        else { const turn=moves.find(v=>v.key===key&&v.grp==='*'); if(turn&&turn!==lies) wide=wideAt(turn); t=shoot(wide,t,0.6); }
         let end=t;
         moves.filter(v=>v.key===key).forEach(v=>{ v.t0=t; end=Math.max(end,t+v.dur); });
         if(key==='dr.swing'){ moves.push({grp:'swing',t0:t,dur:2.6}); end=t+2.6; }
@@ -1700,11 +1709,12 @@ function setRoll(m,e){
 }
 function restPart(m){ const u=m.userData; setPose(m,1,null); if(u.shank) u.shank.visible=false; if(u.staples) m.count=u.staples; if(u.roll){ m.geometry.setDrawRange(0,Infinity); u.roll.mesh.visible=false; } }
 function poseAnim(){
-  const t=anim.t, G={}; let door=0, close=false; for(const x of anim.shots) if(t>=x.t0) close=!x.wide;   /* close up, the number labels would cover the screws */
+  const t=anim.t, G={}; let door=0, close=false, hold=null; for(const x of anim.shots) if(t>=x.t0) close=!x.wide;   /* close up, the number labels would cover the screws */
   anim.moves.forEach(v=>{ const e=clamp01((t-v.t0)/v.dur);
-    if(v.grp==='*') holder.position.y=mixN(-current.g.yR0,0,easeIO(e));
+    if(v.grp==='*'){ if(!hold||t>=v.t0) hold=v.pose(easeIO(e)); }
     else if(v.grp==='swing') door=Math.sin(Math.PI*easeIO(e));
     else if(!G[v.grp]||t>=v.t0) G[v.grp]=v.pose(easeIO(e)); });
+  if(hold) setHold(hold);
   anim.items.forEach(({m,kind,t0,dur})=>{ const u=m.userData, e=clamp01((t-t0)/dur);
     if(kind==='paint'){ m.material=e>0?u.paintMat:u.rawMat; m.children.forEach(c=>{ if(c.isLineSegments) c.material=e>0&&c.userData.painted?PAINT_EDGE:EDGE_MAT; }); return; }
     m.visible=u.vis&&(e>0)&&!(m.isSprite&&close);
@@ -1749,13 +1759,12 @@ function goView(name, instant){
 }
 /* Camera angle for each build step (direction from the coop toward the camera; +z is the front, +y up). */
 const STEP_VIEWS={floor:[0.32,0.62,1], frames:[0.19,0.67,0.72], endwalls:[0.35,0.71,0.61], divider:[-0.85,0.75,0.55],
-  mesh:[0.35,0.71,0.61], legs:[0.01,0.12,0.99], roof:[0.55,0.75,0.75], doors:[0.2,0.35,1], paint:[0.62,0.4,0.68], place:[0.62,0.3,0.68]};
+  mesh:[0.35,0.71,0.61], legs:[0.01,0.47,0.88], roof:[0.55,0.75,0.75], doors:[0.2,0.35,1], paint:[0.62,0.4,0.68], place:[0.62,0.3,0.68]};
 /* Frame what is showing: from the given angle (or the current one), centre on the visible parts and zoom so their outline fills
    the clear area above the controls along the bottom of the view. */
-function fitVisible(instant, dirIn, only){
+function fitVisible(instant, dirIn, only, hold){
   if(!current) return;
-  const y0=holder.position.y; holder.position.y=liftOf(buildStep);   /* frame the end of the step, even if the box is still on its way up */
-  holder.updateMatrixWorld(true);
+  const was={a:holder.rotation.x,y:holder.position.y,z:holder.position.z}; setHold(hold||{y:liftOf(buildStep)});   /* frame the end of the step, or the way the coop is lying at one point in it */
   const box=new THREE.Box3(), b=new THREE.Box3(), M4=new THREE.Matrix4();
   /* every part at rest, plus where its group starts out in this step (walls lying flat, doors held out in front) */
   const first={}; if(buildStep>=0){ const key=M().steps[buildStep][2]; current.moves.forEach(v=>{ if(STEP_OF[v.key.split('.')[0]]===key && v.grp!=='*' && !first[v.grp]) first[v.grp]=v.pose(0); }); }
@@ -1763,7 +1772,7 @@ function fitVisible(instant, dirIn, only){
     const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox();
     box.union(b.copy(g.boundingBox).applyMatrix4(m.parent.matrixWorld));
     if(u.step===buildStep && first[u.grp]) box.union(b.copy(g.boundingBox).applyMatrix4(M4.multiplyMatrices(m.parent.matrixWorld,first[u.grp]))); });
-  holder.position.y=y0; holder.updateMatrixWorld(true);
+  setHold(was);
   if(person.visible){ person.updateMatrixWorld(true); box.union(b.setFromObject(person)); }   /* include the person figure when it is showing */
   if(box.isEmpty()) return;
   const dir=(dirIn?new THREE.Vector3(...dirIn):camera.position.clone().sub(controls.target)).normalize();
