@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Four-Quail Shed Coop</title>
+<meta name="claude:search" content="Interactive 3D build guide for an outdoor quail coop on legs with a steel shed roof. Set the overall width, depth and heights, and the 3D model, cut list, shopping list and step-by-step instructions update. Each build step plays an animation of the pieces and screws going together, with pencil-mark drawings.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,15 +168,60 @@ h2{font:700 20px/1.1 var(--font-display);text-transform:uppercase;letter-spacing
 .total span{font-size:12.5px;color:var(--muted);max-width:60ch}
 .linkbtn{border:0;background:transparent;color:var(--accent);padding:0;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0;counter-reset:st}
-.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px dashed var(--line);counter-increment:st}
+.steps > li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px dashed var(--line);counter-increment:st}
 .steps p.fx{color:var(--fg);font-size:12.5px}
-.steps li::before{content:counter(st);grid-row:1 / span 4;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--fg);display:grid;place-items:center;font:700 15px/1 var(--font-display)}
-.steps li.on::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.steps b{font-size:14.5px}
+.steps > li > *{grid-column:2}
+.steps > li::before{content:counter(st);grid-column:1;grid-row:1;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--fg);display:grid;place-items:center;font:700 15px/1 var(--font-display)}
+.steps > li.on::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.steps > li > b{font:700 21px/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.02em;align-self:center}
+.steps h4{font:600 11.5px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
+.steps ul,.steps ol{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.4}
+.steps .need li{display:grid;grid-template-columns:minmax(88px,auto) minmax(0,1fr);gap:0 10px;padding:4px 0;border-top:1px solid var(--line)}
+.steps .need li.pc{grid-template-columns:22px minmax(74px,auto) minmax(0,1fr)}
+.steps .n.q{color:var(--accent)}
+.steps .need li:last-child{border-bottom:1px solid var(--line)}
+.steps .need li span{color:var(--muted)}
+.steps .n{font:700 14px/1.3 var(--font-mono);color:var(--fg);white-space:nowrap}
+.steps .do{counter-reset:sub}
+.steps .do > li{counter-increment:sub;position:relative;padding:7px 8px 7px 34px;border-radius:8px;transition:background .2s}
+.steps .do > li::before{content:counter(sub);position:absolute;left:6px;top:7px;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 12px/1 var(--font-mono)}
+.steps .do > li.now{background:var(--accent-soft)}
+.steps .do > li.now::before{background:var(--accent);color:var(--accent-ink)}
+.steps .do strong{display:block;font-weight:700}
+.steps .do ul{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.steps .do ul li{padding:1px 0 1px 13px;position:relative}
+.steps .do ul li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.marks{display:block;width:100%;height:auto;background:var(--soft);border-radius:8px;margin:0 0 6px}
+.marks text{font-family:var(--font-body);font-size:11px;fill:var(--muted)}
+.marks .v{font-family:var(--font-mono);font-size:13px;font-weight:700;fill:var(--accent)}
+.marks .bd{fill:#d9ae74;stroke:#7a5426;stroke-width:1}
+.marks .ft{fill:#b98447;stroke:none}
+.marks .x{stroke:#23262b;stroke-width:1.2;fill:none}
+.marks .ln{stroke:var(--accent);stroke-width:1.8;fill:none}
+.marks .hole{fill:var(--soft);stroke:#7a5426;stroke-width:1}
 .steps p{margin:0;font-size:13.5px;color:var(--muted);max-width:60ch}
-.steps button{justify-self:start;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:4px}
-.steps button:hover{border-color:var(--accent)}
-.steps li.on button{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.steps > li > button{justify-self:start;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:4px}
+.steps > li > button:hover{border-color:var(--accent)}
+.steps > li.on > button{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* size controls: under the tabs, so they can be reached from every tab */
+.sizer{border-bottom:1px solid var(--line);margin-top:-12px;margin-bottom:12px}
+.sizer > button{display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;border:0;background:transparent;padding:9px 0;cursor:pointer;text-align:left;font-size:13.5px}
+.sizer > button span{min-width:0;font-weight:600}
+.sizer > button em{flex:none;font-style:normal;font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:7px;padding:5px 11px;font-size:13px}
+.sizer > button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sizebody{padding:2px 0 12px;display:flex;flex-direction:column;gap:9px;max-height:52vh;overflow-y:auto}
+.sizebody .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.sizebody label{font-size:13.5px;font-weight:600}
+.sizebody label small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sizebody .num{display:inline-flex;align-items:center;gap:4px;font:500 13px/1 var(--font-mono);color:var(--muted)}
+.sizebody input[type=number]{width:5em;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--fg);font:500 16px/1 var(--font-mono);padding:6px 7px}
+.sizebody input[type=range]{grid-column:1 / -1;width:100%;margin:0;height:26px;accent-color:var(--accent);touch-action:pan-y}
+.sizebody .warn{margin:0;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--accent-soft)}
+/* what the animation is showing right now */
+.cap{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;margin:0 auto;width:fit-content;max-width:calc(100% - 20px);display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 6px 5px 12px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.cap span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap button{flex:none;border:0;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;padding:7px 11px;cursor:pointer}
+.cap button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .steppill{display:inline-flex;align-items:center;gap:2px;border-radius:10px;background:var(--panel);border:1px solid var(--accent);padding:3px;font:600 13px/1.1 var(--font-body);max-width:100%;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .steppill span{padding:0 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .steppill button{border:0;background:transparent;border-radius:7px;padding:6px 9px;cursor:pointer;font-size:14px;line-height:1}
@@ -214,6 +260,9 @@ table.cut tr.sec td{font:700 14px/1 var(--font-display);text-transform:uppercase
   .panel{padding-top:4px}
   .tabbar{margin-bottom:-14px}
   .tabs{margin-bottom:0}
+  .sizer{margin-top:0;margin-bottom:0}
+  body:not(.steps-on) .sizer{margin-bottom:18px}
+  .sizebody{max-height:36svh}
   .tabs button{padding:7px 6px 7px}
   /* build steps on phones: the model stays pinned at the top and the tabs under it, while the steps scroll underneath */
   body.steps-on .stage{position:sticky;top:0;height:45svh;min-height:260px;z-index:4}
@@ -234,6 +283,7 @@ table.cut tr.sec td{font:700 14px/1 var(--font-display);text-transform:uppercase
     <div class="load" id="load">Loading model…</div>
     <div class="hint">Drag to rotate · right-drag or two fingers to pan · scroll to zoom · tap a part to identify it</div>
     <div class="pick" id="pick" hidden><b id="pickName"></b><span id="pickInfo"></span><button type="button" id="pickClose" aria-label="Clear selection">×</button></div>
+    <div class="cap" id="cap" hidden><span id="capText" aria-live="polite"></span><button type="button" id="capBtn">Pause</button></div>
     <div class="viewbar">
       <div class="steppill" id="stepPill" hidden><button type="button" id="stepPrev" aria-label="Previous build step">‹</button><span id="stepName"></span><button type="button" id="stepNext" aria-label="Next build step">›</button><button type="button" id="stepExit" aria-label="Show the finished coop">✕</button></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="toggle"><input type="checkbox" id="openDoors"><span class="track"></span>Open doors</label><span id="layers" style="display:contents"></span><label class="toggle"><input type="checkbox" id="showPerson"><span class="track"></span>Person</label></div>
@@ -248,6 +298,10 @@ table.cut tr.sec td{font:700 14px/1 var(--font-display);text-transform:uppercase
         <button type="button" role="tab" aria-selected="false" data-tab="steps" id="tab-steps">Build steps</button>
         <button type="button" role="tab" aria-selected="false" data-tab="cut" id="tab-cut">Cut list</button>
         <button type="button" role="tab" aria-selected="false" data-tab="notes" id="tab-notes">Notes</button>
+      </div>
+      <div class="sizer" id="sizer">
+        <button type="button" id="sizeToggle" aria-expanded="false" aria-controls="sizeBody"><span id="sizeText"></span><em id="sizeBtn">Adjust size</em></button>
+        <div class="sizebody" id="sizeBody" hidden></div>
       </div>
     </div>
     <header>
@@ -314,6 +368,9 @@ const W_MESH = 0.18, W_ALUM = 0.65, W_SHINGLE = 2.4, W_UNDER = 0.04, W_DRIP = 0.
 /* ---------- formatting ---------- */
 const FR = {1:'⅛',2:'¼',3:'⅜',4:'½',5:'⅝',6:'¾',7:'⅞'};
 function fIn(v){ const e = Math.round(v*8); const w = Math.floor(e/8), r = e%8; return (w ? String(w) : (r ? '' : '0')) + (r ? (w ? ' ' : '') + FR[r] : '') + '″'; }
+/* the same number with full-size fractions (15 1/2″), for the numbers people read off at arm's length */
+const FBIG={'⅛':'1/8','¼':'1/4','⅜':'3/8','½':'1/2','⅝':'5/8','¾':'3/4','⅞':'7/8'};
+const fBig=v=>fIn(v).replace(/[⅛¼⅜½⅝¾⅞]/,c=>FBIG[c]);
 function fFt(v){ const e = Math.round(v*8)/8; const ft = Math.floor(e/12); const i = e - ft*12; return ft + '′-' + (i>0 && i<1 ? '0 ' : '') + fIn(i); }
 const fLb = v => Math.round(v).toLocaleString();
 const rng = (a,b) => a<b ? [a,b] : [b,a];
@@ -351,7 +408,7 @@ const MAT = {
   shingle: new THREE.MeshStandardMaterial({map:shingleTex(), roughness:.95, side:THREE.DoubleSide}),
   shingleEdge: std('#3a3e43',.9), steel: std('#41474d',.4,.8), carabiner: std('#e2552b',.35,.35),
   mesh: new THREE.MeshStandardMaterial({map:meshTex(), transparent:true, side:THREE.DoubleSide, depthWrite:false, metalness:.4, roughness:.5}),
-  osb: std('#c9a467',.95),
+  osb: std('#c9a467',.95), meshRoll: std('#8b9692',.55,.4), pencil: new THREE.MeshBasicMaterial({color:lin('#23262b'),side:THREE.DoubleSide}),
   fast: std('#3b3f44',.4,.7), fastNow: new THREE.MeshStandardMaterial({color:lin('#ffb000'),emissive:lin('#a85c00'),emissiveIntensity:.6,roughness:.35,metalness:.3})
 };
 const EDGED = {wood:1, ply:1, door:1, woodPT:1, plyPT:1, osb:1};
@@ -400,6 +457,14 @@ function describe(b){
   return '';
 }
 function rec(ctx,o){ if(o.bom) ctx.bom.push(Object.assign({name:o.name, layer:o.layer, mod:ctx.mod, step:o.st||ctx.st}, o.bom)); }
+/* Animation tags, set in buildCoop just before the parts they describe (see ANIMATION below):
+   ctx.an.part = [key, from, group]: key = the phase the part arrives in, from = where it comes from (offset in coop inches), group = parts that move together
+   ctx.an.scr  = [key, group]: the same for the screws, which always come in along their own axis */
+function tagPart(ctx,m,o){
+  const a=ctx.an||{};
+  if(o.layer==='fast'){ const t=a.scr||[]; m.userData.key=t[0]; m.userData.grp=t[1]; }
+  else { const t=o.a||a.part||[]; m.userData.key=t[0]; m.userData.from=t[1]; m.userData.grp=t[2]; }
+}
 const paintOn=true;   /* the coops always show in the house colors */
 function addMesh(ctx, geo, o){
   if(o.bom && o.bom.pt && MAT[o.mat+'PT']) o = Object.assign({}, o, {mat:o.mat+'PT'});
@@ -408,10 +473,12 @@ function addMesh(ctx, geo, o){
   if(o.layer==='sheathing' && /^ply/.test(o.mat)) pk='siding';
   else if(o.mat==='door') pk = (o.bom && o.bom.k==='ply') ? 'doorPaint' : 'trim';
   else if(/^wood/.test(o.mat) && (o.layer==='framing' || o.layer==='doors' || o.layer==='sheathing')) pk='trim';
+  else if(o.mat==='ply' && o.layer==='framing') pk='trim';   /* the brace spacers match the legs */
   if(pk && ctx.paintAll) pk=ctx.paintAll;
   const m = new THREE.Mesh(geo, MAT[o.mat]);
   m.castShadow = o.mat!=='mesh' && o.mat!=='fast'; m.receiveShadow = true;
-  m.userData = {layer:o.layer, stepKey:o.st||ctx.st, name:o.name, info:o.desc || describe(o.bom), rawMat: o.mat==='door' ? ((o.bom&&o.bom.k==='ply') ? MAT.ply : MAT.wood) : MAT[o.mat], paintMat:pk?MAT[pk]:MAT[o.mat]};   /* unpainted doors show as bare wood */
+  tagPart(ctx,m,o);
+  Object.assign(m.userData, {layer:o.layer, stepKey:o.st||ctx.st, name:o.name, info:o.desc || describe(o.bom), rawMat: o.mat==='door' ? ((o.bom&&o.bom.k==='ply') ? MAT.ply : MAT.wood) : MAT[o.mat], paintMat:pk?MAT[pk]:MAT[o.mat]});   /* unpainted doors show as bare wood */
   if(paintOn) m.material=m.userData.paintMat;
   if(EDGED[o.mat] && !o.noEdges){ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), (paintOn&&pk)?PAINT_EDGE:EDGE_MAT); e.raycast = ()=>{}; e.userData.painted=!!pk; m.add(e); }
   (o.parent || ctx.root).add(m); ctx.parts.push(m); return m;
@@ -446,13 +513,58 @@ function meshPoly(ctx,o){
 function meshPanel(ctx,o){
   const w=o.u[1]-o.u[0], h=o.v[1]-o.v[0];
   rec(ctx, Object.assign({}, o, {layer:'mesh', bom:{k:'mesh', w, h}})); if(ctx.dry) return;
-  const g = new THREE.PlaneGeometry(w,h);
+  /* strips along the unrolling direction, so the animation can reveal it a strip at a time */
+  const N=60, byU=(o.roll||'u')[0]==='u', g = new THREE.PlaneGeometry(w,h,byU?N:1,byU?1:N);
   const uv = g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i)*w, uv.getY(i)*h);
   const uc=(o.u[0]+o.u[1])/2, vc=(o.v[0]+o.v[1])/2;
   if(o.axis==='x'){ g.rotateY(-Math.PI/2); g.translate(o.at, vc, uc); }
   else if(o.axis==='y'){ g.rotateX(-Math.PI/2); g.translate(uc, o.at, vc); }   // u = x, v = z
   else g.translate(uc, vc, o.at);
-  return addMesh(ctx,g,Object.assign({mat:'mesh', layer:'mesh', bom:{k:'mesh',w,h}}, o));
+  const m=addMesh(ctx,g,Object.assign({mat:'mesh', layer:'mesh', bom:{k:'mesh',w,h}}, o));
+  /* the roll of cloth that travels along the edge while it unrolls (hidden otherwise) */
+  const roll=new THREE.Mesh(new THREE.CylinderGeometry(1,1,byU?h:w,20), MAT.meshRoll); roll.visible=false; roll.castShadow=true; m.add(roll);
+  const n=new THREE.Vector3(); n[o.axis]=o.out||1;
+  m.userData.roll={N,byU,rev:(o.roll||'u')[1]==='-',mesh:roll,n};
+  return m;
+}
+/* Fence staples along the edges of a piece of hardware cloth: one every 2-1/2" along each line [from,to]; counted and drawn */
+function staples(ctx, lines, dir, parent){
+  const pts=[];
+  for(const [a,b] of lines){ const A=new THREE.Vector3(...a), B=new THREE.Vector3(...b), l=A.distanceTo(B), k=Math.max(1,Math.round((l-1.5)/2.5)), d=B.clone().sub(A).normalize();
+    for(let i=0;i<=k;i++) pts.push([A.clone().addScaledVector(d,0.75+(l-1.5)*i/k), d]); }
+  fastN(ctx,'staple',pts.length);
+  if(ctx.dry) return;
+  const m=new THREE.InstancedMesh(new THREE.BoxGeometry(0.62,0.12,0.12), MAT.fast, pts.length), n=new THREE.Vector3(...FAST_DIRS[dir]), M4=new THREE.Matrix4();
+  pts.forEach(([p,d],i)=>{ M4.makeBasis(d,n,d.clone().cross(n)).setPosition(p.x+n.x*0.05,p.y+n.y*0.05,p.z+n.z*0.05); m.setMatrixAt(i,M4); });
+  m.frustumCulled=false;
+  Object.assign(m.userData,{layer:'fast',stepKey:ctx.st,name:'Fence staple',info:'Fastener',rawMat:MAT.fast,paintMat:MAT.fast,staples:pts.length});
+  tagPart(ctx,m,{layer:'fast'});
+  (parent||ctx.root).add(m); ctx.parts.push(m);
+}
+/* Pencil marks: a line across the face at `at` and an X on the side of it the other piece covers, with the number floating beside it.
+   P(u,v) turns (distance along the board, distance across it) into coop coordinates; dir is the way the face looks. */
+function pencil(ctx, o){
+  if(ctx.dry) return;
+  const {P,at,w,across,dir,text,lift}=o, n=new THREE.Vector3(...FAST_DIRS[dir]), pos=[];
+  const seg=(a,b,t)=>{ const A=new THREE.Vector3(...P(...a)).addScaledVector(n,0.04), B=new THREE.Vector3(...P(...b)).addScaledVector(n,0.04), s=B.clone().sub(A).normalize().cross(n).multiplyScalar(t/2);
+    const q=[A.clone().add(s),A.clone().sub(s),B.clone().sub(s),B.clone().add(s)]; for(const i of [0,1,2,0,2,3]) pos.push(q[i].x,q[i].y,q[i].z); };
+  seg([at,0],[at,across],0.2);
+  if(w){ const i=0.3; seg([at+i,i],[at+w-i,across-i],0.13); seg([at+i,across-i],[at+w-i,i],0.13); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
+  const put=(m,mat)=>{ Object.assign(m.userData,{layer:'mark',stepKey:ctx.st,name:'Pencil mark',rawMat:mat,paintMat:mat}); tagPart(ctx,m,{layer:'mark',a:o.a}); ctx.root.add(m); ctx.parts.push(m); };
+  put(new THREE.Mesh(g,MAT.pencil),MAT.pencil);
+  if(text){ const mat=labelMat(text), sp=new THREE.Sprite(mat), p=new THREE.Vector3(...P(at,across/2)); if(lift) p.add(new THREE.Vector3(...lift));
+    sp.position.copy(p); sp.userData.home=p.clone(); sp.userData.aspect=mat.userData.aspect; sp.renderOrder=10; put(sp,mat); }
+}
+const LABELS={};
+function labelMat(text){
+  if(LABELS[text]) return LABELS[text];
+  const c=document.createElement('canvas'), x=c.getContext('2d'), font='700 44px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+  x.font=font; const w=Math.ceil(x.measureText(text).width)+36; c.width=w; c.height=68;
+  x.font=font; x.fillStyle='#1d5bb8'; const r0=16; x.beginPath(); x.moveTo(r0,0); x.arcTo(w,0,w,68,r0); x.arcTo(w,68,0,68,r0); x.arcTo(0,68,0,0,r0); x.arcTo(0,0,w,0,r0); x.fill();
+  x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(text,18,37);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.minFilter=THREE.LinearFilter; t.generateMipmaps=false;
+  const m=new THREE.SpriteMaterial({map:t,depthTest:false,depthWrite:false,transparent:true,sizeAttenuation:false}); m.userData={aspect:w/68}; return LABELS[text]=m;
 }
 /* topLine [a,b]: the brace's top end is cut along v = a + b*u (a sloped rail above it) instead of square to v1 */
 function brace(ctx, axis, r, up, range, name, D, size, parent, mat, layer, pt, topLine){
@@ -474,6 +586,7 @@ const FAST={
   sup:['screw supplied with the hinge or latch','screws supplied with the hinges and latches','Supplied with the hinge or latch'],
   roof:['2″ roofing screw','2″ roofing screws with neoprene washers','2″ roofing screw with neoprene washer, in a valley of the wave'],
   staple:['fence staple','fence staples','']};
+const FAST_LEN={scr3:3,scr25:2.5,scr158:1.625,scr114:1.25,sup:0.75,roof:2};
 const FAST_DIRS={x:[1,0,0],'-x':[-1,0,0],y:[0,1,0],'-y':[0,-1,0],z:[0,0,1],'-z':[0,0,-1]};
 function fast(ctx,item,p,d,parent){
   ctx.bom.push({k:'fast',item,n:1,step:ctx.st,mod:ctx.mod});
@@ -482,7 +595,12 @@ function fast(ctx,item,p,d,parent){
   const g=new THREE.CylinderGeometry(0.24,0.24,0.09,12);
   g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),n)));
   g.translate(p[0]+n.x*0.045,p[1]+n.y*0.045,p[2]+n.z*0.045);
-  addMesh(ctx,g,{mat:'fast',layer:'fast',name:FAST[item][2]||FAST[item][0],desc:'Fastener',noEdges:true,parent});
+  const m=addMesh(ctx,g,{mat:'fast',layer:'fast',name:FAST[item][2]||FAST[item][0],desc:'Fastener',noEdges:true,parent});
+  /* the shank only shows while the screw is being driven; after that it is inside the wood */
+  const len=FAST_LEN[item]||1, sg=new THREE.CylinderGeometry(0.1,0.03,len,8); sg.translate(0,-len/2,0);
+  sg.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),n))); sg.translate(...p);
+  const sh=new THREE.Mesh(sg,MAT.fastNow); sh.visible=false; m.add(sh);
+  Object.assign(m.userData,{shank:sh, from:[n.x*(len+1.5),n.y*(len+1.5),n.z*(len+1.5)], screw:{p,n:n.toArray(),len}});
 }
 function fastN(ctx,item,n){ ctx.bom.push({k:'fast',item,n:n||0,step:ctx.st,mod:ctx.mod}); }
 /* evenly spaced points from a to b, about `sp` apart, kept `inset` in from each end */
@@ -576,16 +694,17 @@ function ramp(ctx, o){
    Porch: flat plywood top, untreated. Outdoor: 6" higher front, OSB roof deck with steel, pressure-treated legs. ---------- */
 function buildCoop(cfg, ctx){
   const out=!!cfg.outdoor, rim=!!cfg.rim;   /* rim: 2x4 legs and floor rim joists instead of 2x2 posts-as-legs, stretchers and floor rails */
-  const T=1.5, W=rim?68:48, L=24, tb=0.5,   /* rim: about 6 ft wide with the legs */
+  /* rim: every size comes from cfg (see SIZE): w = overall width with the legs, d = depth, h = box height, f = floor height, b = sleeping box inside width */
+  const T=1.5, tb=0.5, W=rim?cfg.w-tb-2*T:48, L=rim?cfg.d:24, BH=rim?cfg.h:18,
    tf=rim?0:(out?0.4375:0.5),   /* rim: the floor is hardware cloth on the rims */
    F='2x2', g8=0.125, ft=0.75;
-  const cxm=rim?W-37:W/2;   /* divider line; rim: the sleeping box is 35" x 21" inside, just over 5 sq ft (1/2 sq ft per bird for 10) */
+  const cxm=rim?W-T-tb-cfg.b:W/2;   /* divider line */
   const m0=cxm-T/2, m1=cxm+T/2, pm0=cxm-1.75, pm1=cxm+1.75;   /* 2x2 middle members; 2x4 posts laid flat */
   const lift=out?18:0;   /* outdoor: longer legs put the top of the roof at 6 ft */
-  /* rim: an 18" box on the stand; the roof is two square 2x2 purlins on angled leg tops, the back one on the box's back top rail, the front one on the front legs */
-  const yS=3, rise=out?6:0, f1=rim?29.5:18+lift;
+  /* rim: a box on the stand; the roof is two square 2x2 purlins on angled leg tops, the back one on the box's back top rail, the front one on the front legs */
+  const yS=3, rise=rim?(L-T)*6/22.5:out?6:0, f1=rim?cfg.f-T:18+lift;   /* rim: the rise follows the depth, so the roof and the leg tops stay at 15 degrees */
   const sl0=rise/(L-T), ca0=1/Math.hypot(1,sl0);
-  const f2=rim?(f1+T+18)+sl0*(L-T)-rise-T:44+lift;   /* rim: the roof line (the purlins' undersides) meets the box top at the back edge */
+  const f2=rim?(f1+T+BH)+sl0*(L-T)-rise-T:44+lift;   /* rim: the roof line (the purlins' undersides) meets the box top at the back edge */
   const yLF=f1+T, yTF=f2+rise+T, yTB=f2+T;                             /* floor top; tops of the front and back top rails */
   const slope=rise/(L-T), cosA=1/Math.hypot(1,slope), sinA=slope*cosA, Tv=T/cosA;
   const plane=z=>yTF-slope*(z-T), wallTop=z=>yTF-rise*z/L;
@@ -595,9 +714,16 @@ function buildCoop(cfg, ctx){
   const B=o=>box(ctx,o), P=o=>prism(ctx,o), sc=(it,p,d,par)=>fast(ctx,it,p,d,par);
   const yR0=rim?yLF-tf-T:yLF-3.5,   /* rim: 2x2 floor frame */
    yFB=rim?yR0:f1;   /* rim: the floor sheet sits on the rim joists */                                     /* rim joist bottom; bottom edge of the floor frame (walls and mesh start here) */
-  const boxTop=yLF+18;                                                    /* rim: top of the enclosure */
+  const boxTop=yLF+BH;                                                    /* rim: top of the enclosure */
   const top=(rim?boxTop:yTF)-T, ft0=f1+T-tf, dx0=rim?cxm:cxm-tb/2;   /* rim: the divider's run-side face is on the divider line, against the middle posts */                          /* door-opening top; ledger tops; run-side face of the divider */
   ctx.mod='coop';
+  /* tag the parts and screws that follow for the animation; mv adds a move of a whole group: pose(e) places the group, e going from 0 to 1 */
+  const an=(part,scr)=>{ ctx.an={part,scr}; }, mv=(key,grp,dur,pose)=>{ if(!ctx.dry) ctx.moves.push({key,grp,dur,pose}); };
+  const mT=(x,y,z)=>new THREE.Matrix4().makeTranslation(x,y,z), mR=(ax,a)=>new THREE.Matrix4()['makeRotation'+ax](a), mix=(a,b,e)=>a+(b-a)*e;
+  /* evenly spaced lines that split a..b into bays no wider than `max` */
+  const splits=(a,b,max)=>{ const n=Math.ceil((b-a)/max-1e-6)-1; return Array.from({length:Math.max(0,n)},(_,i)=>a+(b-a)*(i+1)/(n+1)); };
+  const joists=rim?[...splits(T,cxm,18).map(x=>[x-T/2,'run']),[m0,'divider'],...splits(cxm+tb,W-T,18).map(x=>[x-T/2,'box'])]:[];
+  const extra=rim?[...splits(T,cxm-T,36).map(x=>[x-T/2,'run']),...splits(cxm+tb,W-T,36).map(x=>[x-T/2,'box'])]:[];   /* wide bays get another back stud and top cross plate */
   const SK=k=>rim?({join:'frames',braces:'legs',ledgers:'floor',cleats:'divider',stops:'doors',walls:'mesh',roofframe:'roof',roofdeck:'roof',roofing:'roof',hang:'doors'}[k]||k):k;
 
   /* ---- 1. front and back frames ---- */
@@ -605,40 +731,62 @@ function buildCoop(cfg, ctx){
   if(rim){
     /* 1. floor: a 2x4 frame on edge (front and back rims full width, side rims between), two 2x2 joists, hardware cloth over the top */
     ctx.st='floor';
-    for(const [z0,nm] of [[0,'Floor rim, front (2×2)'],[L-T,'Floor rim, back (2×2)']]) B({...fr,name:nm,x:[0,W],y:[yR0,ft0],z:[z0,z0+T],bom:lum(W)});
-    for(const xs of [[0,T],[W-T,W]]){ B({...fr,name:'Floor rim, side (2×2)',x:xs,y:[yR0,ft0],z:[T,L-T],bom:lum(L-2*T)});
-      const xc=(xs[0]+xs[1])/2; for(const y of [yR0+0.75]){ sc('scr3',[xc,y,0],'-z'); sc('scr3',[xc,y,L],'z'); } }
-    for(const [x0,nm] of [[m0,'Floor joist, under the divider'],[(T+cxm)/2-T/2,'Floor joist, middle of the run'],[(cxm+tb+W-T)/2-T/2,'Floor joist, middle of the sleeping box']]){
-      B({...fr,name:nm,x:[x0,x0+T],y:[ft0-T,ft0],z:[T,L-T],bom:lum(L-2*T)});
-      sc('scr3',[x0+0.75,ft0-0.75,0],'-z'); sc('scr3',[x0+0.75,ft0-0.75,L],'z'); }
-    meshPanel(ctx,{name:'Floor hardware cloth',axis:'y',at:ft0+0.03,u:[0,W],v:[0,L]});
-    fastN(ctx,'staple',Math.ceil((2*W+4*L)/2.5));
+    for(const [z0,nm,g] of [[0,'Floor rim, front (2×2)'],[L-T,'Floor rim, back (2×2)','rimB']]){ an(['fl.rims',[0,8,0],g]);
+      B({...fr,name:nm,x:[0,W],y:[yR0,ft0],z:[z0,z0+T],bom:lum(W)});
+      for(const [x0] of joists) pencil(ctx,{a:['fl.marks',null,g],P:(u,v)=>[u,ft0,z0+v],at:x0,w:T,across:T,dir:'y',text:z0?null:fBig(x0),lift:[0,3,-3]}); }
+    /* the two rims lie side by side to be marked, the back one moves off, then comes in on the other ends of the joists */
+    mv('fl.apart','rimB',0.7,e=>mT(0,0,mix(2*T+0.3-L,9,e))); mv('fl.back','rimB',1.1,e=>mT(0,0,9*(1-e)));
+    for(const xs of [[0,T],[W-T,W]]){ an(['fl.joists',[0,5,4]]); B({...fr,name:'Floor rim, side (2×2)',x:xs,y:[yR0,ft0],z:[T,L-T],bom:lum(L-2*T)});
+      const xc=(xs[0]+xs[1])/2; for(const y of [yR0+0.75]){ an(null,['fl.s1']); sc('scr3',[xc,y,0],'-z'); an(null,['fl.s2']); sc('scr3',[xc,y,L],'z'); } }
+    for(const [x0,wh] of joists){
+      an(['fl.joists',[0,5,4]]); B({...fr,name:'Floor joist, '+{run:'in the run',divider:'under the divider',box:'in the sleeping box'}[wh],x:[x0,x0+T],y:[ft0-T,ft0],z:[T,L-T],bom:lum(L-2*T)});
+      an(null,['fl.s1']); sc('scr3',[x0+0.75,ft0-0.75,0],'-z'); an(null,['fl.s2']); sc('scr3',[x0+0.75,ft0-0.75,L],'z'); }
+    an(['fl.mesh'],['fl.st']);
+    meshPanel(ctx,{name:'Floor hardware cloth',axis:'y',at:ft0+0.03,u:[0,W],v:[0,L],roll:'u'});
+    staples(ctx,[...[0.75,L-0.75].map(z=>[[0,ft0,z],[W,ft0,z]]),...[0.75,...joists.map(j=>j[0]+0.75),W-0.75].map(x=>[[x,ft0,T],[x,ft0,L-T]])],'y');
     /* 2. walls built flat from 2x2 plates and studs, then stood on the floor frame (over the mesh) and screwed down */
     ctx.st='frames';
     const sY=[ft0+T,boxTop-T];   /* studs run between the plates */
+    /* both walls lie flat on the ground, tops away from the frame, until they are stood up on it */
+    const flat=(sg,z)=>e=>mT(0,mix(yR0,ft0,e)+3*Math.sin(Math.PI*e),z+sg*5*(1-e)).multiply(mR('X',sg*Math.PI/2*(1-e))).multiply(mT(0,-ft0,-z));
+    mv('fr.stand','front',1.4,flat(-1,0)); mv('fr.stand','back',1.4,flat(1,L));
     for(const [z0,wn] of [[0,'front'],[L-T,'back']]){
+      const up=z0?-1:1;   /* the way the wall's upper face looks while it lies flat */
+      an(['fr.plates',[0,0,up*8],wn]);
       B({...fr,name:'Bottom plate, '+wn+' wall',x:[0,W],y:[ft0,ft0+T],z:[z0,z0+T],bom:lum(W)});
       B({...fr,name:'Top plate, '+wn+' wall',x:[0,W],y:[boxTop-T,boxTop],z:[z0,z0+T],bom:lum(W)});
+      for(const x of [cxm-T,...(z0?extra.map(q=>q[0]):[])]) for(const y of [ft0,boxTop-T])
+        pencil(ctx,{a:['fr.marks',null,wn],P:(u,v)=>[u,y+v,z0?z0:T],at:x,w:T,across:T,dir:z0?'-z':'z',text:y===ft0?null:fBig(x),lift:[0,2.5,up*2]});
+      an(['fr.studs',[0,0,up*9],wn],['fr.s1',wn]);
       for(const xs of [[0,T],[W-T,W]]){ B({...fr,name:'Corner stud, '+wn+' wall',x:xs,y:sY,z:[z0,z0+T],bom:lum(sY[1]-sY[0])});
         const xc=(xs[0]+xs[1])/2; sc('scr3',[xc,ft0,z0+0.75],'-y'); sc('scr3',[xc,boxTop,z0+0.75],'y'); }   /* through each plate into the stud ends */
+      an(null,['fr.s2']);
       for(const x of along(0,W,8,2)) sc('scr3',[x,ft0+T,z0+0.75],'y');                                       /* bottom plate down through the mesh into the rim */
     }
-    /* middle studs: front a 2x4 on edge running front to back (the divider starts behind the box door), back a 2x2 */
-    for(const [z0,dz2,nm,sz] of [[0,T,'Front middle post','2x2'],[L-T,T,'Back middle post','2x2']]){
-      B({...fr,name:nm,x:[cxm-T,cxm],y:sY,z:[z0,z0+dz2],bom:lum(sY[1]-sY[0],sz)});
-      sc('scr3',[cxm-0.75,boxTop,z0+0.75],'y'); sc('scr3',[cxm-0.75,ft0,z0+0.75],'-y'); }                   /* through the plates into its ends */
-    /* end walls: also built flat (21" plates, a 15" stud at each end), set between the front and back walls and screwed to their corner studs */
+    /* middle studs at the divider line, plus extra back studs where a bay is wide */
+    for(const [z0,x0,nm,wn] of [[0,cxm-T,'Front middle post','front'],[L-T,cxm-T,'Back middle post','back'],...extra.map(q=>[L-T,q[0],'Back stud, extra','back'])]){
+      an(['fr.studs',[0,0,z0?-9:9],wn],['fr.s1',wn]);
+      B({...fr,name:nm,x:[x0,x0+T],y:sY,z:[z0,z0+T],bom:lum(sY[1]-sY[0])});
+      sc('scr3',[x0+0.75,boxTop,z0+0.75],'y'); sc('scr3',[x0+0.75,ft0,z0+0.75],'-y'); }                   /* through the plates into its ends */
+    /* end walls: also built flat (plates the inside depth, a stud at each end), set between the front and back walls and screwed to their corner studs */
     ctx.st='endwalls';
     for(const xs of [[0,T],[W-T,W]]){
+      const g=xs[0]?'boxEnd':'runEnd', sg=xs[0]?1:-1, xo=xs[0]?W:0, xc=(xs[0]+xs[1])/2;
+      mv('ew.stand',g,1.4,e=>mT(xo+sg*6*Math.min(1,(1-e)*2),mix(yR0,ft0,Math.min(1,e*2)),0).multiply(mR('Z',-sg*Math.PI/2*(1-Math.min(1,e*2)))).multiply(mT(-xo,-ft0,0)));
+      an(['ew.plates',[-sg*8,0,0],g]);
       B({...fr,name:'Bottom plate, end wall',x:xs,y:[ft0,ft0+T],z:[T,L-T],bom:lum(L-2*T)});
       B({...fr,name:'Top plate, end wall',x:xs,y:[boxTop-T,boxTop],z:[T,L-T],bom:lum(L-2*T)});
-      const xc=(xs[0]+xs[1])/2;
-      for(const zs of [[T,2*T],[L-2*T,L-T]]){ B({...fr,name:'End stud, end wall',x:xs,y:sY,z:zs,bom:lum(sY[1]-sY[0])});
+      for(const zs of [[T,2*T],[L-2*T,L-T]]){ an(['ew.studs',[-sg*8,0,0],g],['ew.s1',g]); B({...fr,name:'End stud, end wall',x:xs,y:sY,z:zs,bom:lum(sY[1]-sY[0])});
         const zc=(zs[0]+zs[1])/2; sc('scr3',[xc,ft0,zc],'-y'); sc('scr3',[xc,boxTop,zc],'y');                  /* through the plates into the stud ends */
+        an(null,['ew.s2']);
         for(const y of [ft0+5,boxTop-5]) sc('scr25',[xc,y,zs[0]<L/2?2*T:L-2*T],zs[0]<L/2?'z':'-z'); }          /* through the end stud into the corner stud */
+      an(null,['ew.s3']);
       for(const z of along(T,L-T,8,2)) sc('scr3',[xc,ft0+T,z],'y'); }                                          /* bottom plate down into the side rim */
-    B({...fr,name:'Top cross plate',x:[m0,m1],y:[boxTop-T,boxTop],z:[T,L-T],bom:lum(L-2*T)});
-    sc('scr3',[cxm,boxTop-0.75,0],'-z'); sc('scr3',[cxm,boxTop-0.75,L],'z');
+    for(const [x0,wh] of [[m0,'divider'],...extra]){
+      an(['ew.cross',[0,8,0]],['ew.s4']);
+      B({...fr,name:wh==='divider'?'Top cross plate':'Top cross plate, extra',x:[x0,x0+T],y:[boxTop-T,boxTop],z:[T,L-T],bom:lum(L-2*T)});
+      for(const z0 of [0,L-T]) pencil(ctx,{a:['ew.marks'],P:(u,v)=>[u,boxTop,z0+v],at:x0,w:T,across:T,dir:'y',text:z0?null:fBig(x0),lift:[0,3,0]});
+      sc('scr3',[x0+0.75,boxTop-0.75,0],'-z'); sc('scr3',[x0+0.75,boxTop-0.75,L],'z'); }
   } else {
   for(const xs of [[0,T],[W-T,W]]){
     B({...fr,name:'Front corner post'+(out?' (pressure-treated, doubles as leg)':' (doubles as leg)'),x:xs,y:[0,yTF],z:[0,T],bom:ptl(yTF)});
@@ -695,26 +843,34 @@ function buildCoop(cfg, ctx){
   };
   if(rim){
     /* pressure-treated 2x4 legs outside the two ends, ground to roof */
-    const LW=3.5, bw=LW*Math.SQRT2, c=Math.SQRT1_2;
+    const kdS=Math.min(9,(L-2*T)/2);   /* how far the side knee braces reach; shorter on a shallow coop so the two do not meet */
+    const LW=3.5, bw=LW*Math.SQRT2;
+    mv('lg.lift','*',1.4,e=>e);   /* the whole box rises from the ground to its final height */
     for(const sx of [1,-1]){
-      const gx=sx>0?[0,T]:[W-T+tb,W+tb];   /* side knee brace plane: under the side rim, tight to the legs' inside faces */
+      const gx=sx>0?[0,T]:[W-T,W];   /* side knee brace plane: directly under the side rim. On the box end the plywood holds the legs 1/2" off the rim, so a 1/2" spacer fills in behind each brace's foot */
       for(const sz of [1,-1]){
         const lx=sx>0?[-T,0]:[W+tb,W+tb+T], lz=sz>0?[0,LW]:[L-LW,L], yt=rim?(sz>0?plane(0)+T/cosA-T:boxTop):(sz>0?yTF:yTB),   /* rim: front legs up to the front purlin, back legs to the box top */
            xo=sx>0?-T:W+tb+T, dO=sx>0?'-x':'x', it=sx>0?'scr25':'scr3';
+        an(['lg.legs',[-sx*14,0,0]],['lg.s1']);
+        for(const [y,t] of [[yR0-12,''],[yR0-kdS,''],[yR0,fBig(yR0)]]) pencil(ctx,{a:['lg.legs',[-sx*14,0,0]],P:(u,v)=>[xo,u,lz[0]+v],at:y,across:LW,dir:dO,text:sz>0&&sx>0?t:null,lift:[-sx*3,0,-3]});
         if(rim) P({...fr,name:'Leg (2×4, pressure-treated, top cut at the roof slope)',axis:'x',poly:[[lz[0],0],[lz[1],0],[lz[1],plane(lz[1])],[lz[0],plane(lz[0])]],range:lx,bom:ptl(plane(lz[0]),'2x4')});   /* top cut to the roof slope; the purlin sits on it */
         else B({...fr,name:'Leg (2×4, pressure-treated)',x:lx,y:[0,yt],z:lz,bom:ptl(yt,'2x4')});
         for(const z of (sz>0?[1.2,2.6]:[L-2.6,L-1.2])) for(const y of [yR0+0.75]) sc(it,[xo,y,z],dO);       /* into the side rim */
         for(const y of [yLF+3,(yLF+boxTop)/2,boxTop-3]) sc(it,[xo,y,sz>0?0.75:L-0.75],dO);                        /* into the corner post */
         /* front/back knee brace: in the plane of the front or back rim, from the leg up to the rim's underside */
         { const kd=12, v1=yR0, a=v1-kd, u0=sx>0?0:W+tb, s1=sx, face=sz>0?0:L, n=[0,0,sz>0?-1:1];
+          an(['lg.b1',[0,-9,-sz*5]],['lg.s2']);
           P({...fr,name:'Knee brace (2×4, 45°, pressure-treated)',axis:'z',poly:[[u0,a],[u0+s1*kd,v1],[u0+s1*(kd-bw),v1],[u0,a+bw]],range:sz>0?[0,T]:[L-T,L],bom:ptl(kd*Math.SQRT2,'2x4')});
-          sc('scr25',[u0+s1*1.3,a+2.6,face],[n[0]*c+s1*c*c,c*c,n[2]*c]);              /* toe-screw into the leg */
-          sc('scr25',[u0+s1*(kd-3.7),v1-1.25,face],[0,-c,n[2]*c]); }                   /* toe-screw up into the rim */
+          sc('scr25',[u0+s1*0.8,a+2.6,face],[s1*0.8,0,n[2]*0.6]);              /* toe-screw into the leg, shallow enough not to come out the back */
+          sc('scr25',[u0+s1*(kd-3.7),v1-1.25,face],[0,-0.85,n[2]*0.53]); }                   /* toe-screw up into the rim */
         /* side knee brace: under the side rim, its foot lapping the leg's inside face, its top toe-screwed up into the rim */
-        { const kd=9, v1=yR0, a=v1-kd, u0=sz>0?T:L-T, s1=sz, inner=sx>0?T:W-T+tb, n=[sx>0?1:-1,0,0];
+        { const kd=kdS, v1=yR0, a=v1-kd, u0=sz>0?T:L-T, s1=sz, inner=sx>0?T:W-T, n=[sx>0?1:-1,0,0], lap=LW-T;
+          if(sx<0){ an(['lg.sp',[0,-7,0]]);
+            P({mat:'ply',layer:'framing',name:'Brace spacer (box end)',axis:'x',poly:[[u0,a],[u0+s1*lap,a+lap],[u0+s1*lap,a+lap+bw],[u0,a+bw]],range:[W,W+tb],bom:{k:'ply',th:tb,w:lap,h:lap+bw}}); }
+          an(['lg.b2',[sx*5,-8,0]],['lg.s3']);
           P({...fr,name:'Knee brace (2×4, 45°, pressure-treated)',axis:'x',poly:[[u0,a],[u0+s1*kd,v1],[u0+s1*(kd-bw),v1],[u0,a+bw]],range:gx,bom:ptl(kd*Math.SQRT2,'2x4')});
-          for(const dv of [1.6,3.6]) sc('scr25',[xo,a+1.0+dv,u0+s1*1.0],dO);        /* through the leg into the brace's foot */
-          sc('scr25',[inner,v1-1.25,u0+s1*(kd-3.7)],[n[0]*c,-c,0]); }                 /* toe-screw up into the side rim */
+          for(const dv of [1.6,3.6]) sc(it,[xo,a+1.0+dv,u0+s1*1.0],dO);             /* through the leg (and the spacer: 3" there) into the brace's foot */
+          sc('scr25',[inner,v1-1.25,u0+s1*(kd-3.7)],[n[0]*0.53,-0.85,0]); }                 /* toe-screw up into the side rim */
       }
     }
   } else {
@@ -772,8 +928,13 @@ function buildCoop(cfg, ctx){
   const wp={mat:'ply',layer:'sheathing'};
   if(rim){   /* full depth, front edge flush with the front; screwed to the box-side faces of the two middle posts */
     const dvz=0.5;   /* the divider stops 1/2" behind the front, so the box door's plywood closes against its edge */
-    P({...wp,name:'Sleeping box divider (pop hole)',axis:'x',poly:[[dvz,ft0],[L-T,ft0],[L-T,ft0+T],[L,ft0+T],[L,dtop(0)],[dvz,dtop(0)]],holes:[[[pop[0],ft0],[pop[1],ft0],[pop[1],ft0+8],[pop[0],ft0+8]]],range:[dx0,dx0+tb],bom:{k:'ply',th:tb,w:L-dvz,h:dtop(0)-ft0}});
-    for(const z of [1.0,L-0.75]) for(const y of along(ft0,dtop(0),6,1.5)) sc('scr158',[dx0+tb,y,z],'x');
+    /* turned about 35 degrees it clears the front and back top plates, so it can go in through the open top */
+    const dvp=(sh,up,yaw)=>mT(cxm+sh,up,L/2).multiply(mR('Y',yaw)).multiply(mT(-cxm,0,-L/2)), YAW=0.61, SH=Math.min(8,(W-T-cxm)/2);
+    mv('dv.drop','div',1.3,e=>dvp(SH,(BH+4)*(1-e),YAW)); mv('dv.swing','div',1,e=>dvp(SH*(1-e),0,YAW*(1-e)));
+    an(['dv.show',[0,6,0],'div'],['dv.s1']);
+    P({...wp,name:'Sleeping box divider (pop hole)',axis:'x',poly:[[T,ft0],[L-T,ft0],[L-T,ft0+T],[L,ft0+T],[L,dtop(0)],[dvz,dtop(0)],[dvz,ft0+T],[T,ft0+T]],   /* notched over the front and back bottom plates */
+      holes:[[[pop[0],ft0],[pop[1],ft0],[pop[1],ft0+8],[pop[0],ft0+8]]],range:[dx0,dx0+tb],bom:{k:'ply',th:tb,w:L-dvz,h:dtop(0)-ft0}});
+    for(const z of [1.0,L-0.75]) for(const y of along(ft0+T,dtop(0),6,1.5)) sc('scr158',[dx0+tb,y,z],'x');
   } else {
   P({...wp,name:'Sleeping box divider (pop hole, 2″ air gap at top)',axis:'x',poly:[[T,yLF],[L-T,yLF],[L-T,dtop(L-T)],[T,dtop(T)]],holes:[[[pop[0],yLF],[pop[1],yLF],[pop[1],yLF+8],[pop[0],yLF+8]]],range:[dx0,dx0+tb],bom:Object.assign({k:'ply',th:tb,w:L-2*T,h:dtop(T)-yLF},out?{h2:dtop(L-T)-yLF}:{})});
   for(const y of along(yLF,dtop(T)-1,6,1.5)) sc('scr158',[dx0+tb,y,1.5*T],'x');
@@ -816,9 +977,11 @@ function buildCoop(cfg, ctx){
   const backTop = rim ? boxTop : out ? plane(L+tb) : yTB, yWT = rim ? boxTop : yTB;   /* yWT: top of the wall framing */
   const ppt={};
   const bx0=rim?cxm-T:0;   /* rim: plywood back on the sleeping-box half only; the run half is hardware cloth */
+  an(['ms.p1',[0,0,12]],['ms.s1']);
   B({...wp,name:rim?'Back wall, sleeping-box half (plywood)':'Back wall (plywood)',x:[bx0,W],y:[yFB,backTop],z:[L,L+tb],bom:{k:'ply',th:tb,w:W-bx0,h:backTop-yFB,...ppt}});
-  for(const x of (rim?[cxm+0.8,W-0.75]:[0.75,W-0.75,cxm])) for(const y of along(x===cxm?yLF:yFB,x===cxm?yWT-T:backTop,6,1)) sc('scr158',[x,y,L+tb],'z');
+  for(const x of (rim?[cxm-0.75,...extra.filter(q=>q[1]==='box').map(q=>q[0]+0.75),W-0.75]:[0.75,W-0.75,cxm])) for(const y of along(x===cxm?yLF:yFB,x===cxm?yWT-T:backTop,6,1)) sc('scr158',[x,y,L+tb],'z');
   for(const y of [yFB+0.75,yWT-0.75]) for(const x of along(bx0,W,6,3.5)) if(rim||Math.abs(x-cxm)>2) sc('scr158',[x,y,L+tb],'z');
+  an(['ms.p2',[12,0,0]],['ms.s2']);
   if(rim) B({...wp,name:'End wall, sleeping-box end (plywood)',x:[W,W+tb],y:[yFB,boxTop],z:[0,L+tb],bom:{k:'ply',th:tb,w:L+tb,h:boxTop-yFB}});
   else if(out) P({...wp,name:'End wall, sleeping-box end (plywood)',axis:'x',poly:[[0,yFB],[L+tb,yFB],[L+tb,wallTop(L+tb)],[0,wallTop(0)]],range:[W,W+tb],bom:{k:'ply',th:tb,w:L+tb,h:wallTop(0)-yFB,h2:wallTop(L+tb)-yFB}});
   else B({...wp,name:'End wall, sleeping-box end (plywood)',x:[W,W+tb],y:[f1,yTB],z:[0,L+tb],bom:{k:'ply',th:tb,w:L+tb,h:yTB-f1}});
@@ -841,22 +1004,26 @@ function buildCoop(cfg, ctx){
     const onDeck=(x,z,v)=>{ const [zz,yy]=SP(uAt(z),v); return [x,yy,zz]; };
     const pz=[0,L-T];   /* rim: purlin positions (front edge of each) */
     if(rim){ /* two square 2x2 purlins lying on the angled leg tops, tilted to the roof slope; the back one's low edge sits on the box's back top rail */
-      for(const z0 of pz){ const u0=uAt(z0);
+      for(const z0 of pz){ const u0=uAt(z0); an([z0?'rf.p1':'rf.p2',[0,10,0]]);
         P({...fr,name:z0?'Purlin, back (2×2)':'Purlin, front (2×2)',axis:'x',poly:[SP(u0,0),SP(u0+T,0),SP(u0+T,T),SP(u0,T)],range:[dx0r,dx1r],bom:lum(dx1r-dx0r)}); } }
     else P({mat:'osb',layer:'roofdeck',name:'Roof deck (OSB)',axis:'x',poly:[SP(0,0),SP(Lr,0),SP(Lr,td),SP(0,td)],range:[dx0r,dx1r],bom:{k:'ply',th:td,w:dx1r-dx0r,h:Lr,osb:true}});
     const rafX=rim?[0.75,(W+tb)/2,W+tb-0.75]:[0.75,cxm,W-0.75];
-    if(rim){ for(const z0 of pz) for(const x of [-0.75,W+tb+0.75]) sc('scr3',onDeck(x,z0+0.75,td),nrm);   /* down through each purlin into the angled leg tops */
+    if(rim){ for(const z0 of pz) for(const x of [-0.75,W+tb+0.75]){ an(null,[z0?'rf.s1':'rf.s2']); sc('scr3',onDeck(x,z0+0.75,td),nrm); }   /* down through each purlin into the angled leg tops */
+      an(null,['rf.s1']);
       for(const x of along(T,W-T,12,3)) sc('scr3',onDeck(x,L-0.75,td),nrm); }                             /* and through the back purlin into the box's back top rail */
     else { for(const z of [0.75,L-0.75]) for(const x of along(0,W,6,1)) sc('scr158',onDeck(x,z,td),nrm);
       for(const x of rafX) for(const z of along(T,L-T,6,2)) sc('scr158',onDeck(x,z,td),nrm); }
     ctx.st=SK('roofing');
     const e1=new THREE.Vector3(1,0,0), e2=new THREE.Vector3(0,sinA,-cosA), e3=new THREE.Vector3(0,cosA,sinA);
     const Wr=dx1r-dx0r+1, Lp=Lr+2, amp=0.3, n=Math.ceil((Wr-2)/24), per=Math.max(1,Math.floor(96/Lp));
-    ctx.bom.push({k:'alum',name:'Corrugated steel panel',panels:Math.ceil(n/per),pieces:n,len:Lp,area:Wr*Lp/144,mod:'coop'});
-    if(!ctx.dry){ const g=new THREE.PlaneGeometry(Wr,Lp,Math.ceil(Wr/2.67*10),1); const q=g.attributes.position;
-      for(let i=0;i<q.count;i++) q.setZ(i, amp*Math.sin(2*Math.PI*(q.getX(i)+Wr/2)/2.67)); g.computeVertexNormals();
+    ctx.bom.push({k:'alum',name:'Corrugated steel panel',panels:Math.ceil(n/per),pieces:n,len:Lp,area:Wr*Lp/144,mod:'coop',step:ctx.st});
+    /* one mesh per piece, each lapping the next; the waves line up because they are all measured from the same edge */
+    if(!ctx.dry) for(let i=0;i<n;i++){ const pw=Math.min(26,Wr), x0=n>1?(Wr-pw)*i/(n-1):0, g=new THREE.PlaneGeometry(pw,Lp,Math.ceil(pw/2.67*10),1), q=g.attributes.position;
+      for(let j=0;j<q.count;j++){ const u=q.getX(j)+pw/2+x0; q.setX(j,u-Wr/2); q.setZ(j, amp*Math.sin(2*Math.PI*u/2.67)+0.03*i); } g.computeVertexNormals();
       const [cz,cy]=SP(Lr/2, td+amp); g.applyMatrix4(new THREE.Matrix4().makeBasis(e1,e2,e3).setPosition(dcx,cy,cz));
-      addMesh(ctx,g,{mat:'alum',layer:'roofing',name:'Corrugated galvanized steel roofing',desc:n+' pieces, 26″ wide × '+fIn(Lp),noEdges:true}); }
+      an(['rf.steel',[0,14,0]]);
+      addMesh(ctx,g,{mat:'alum',layer:'roofing',name:'Corrugated galvanized steel roofing',desc:'Piece '+(i+1)+' of '+n+', 26″ wide × '+fIn(Lp),noEdges:true}); }
+    an(null,['rf.s3']);
     /* roofing screws through every other ridge over the front and back top rails, and one into each sloped rail mid-roof */
     /* roofing screws go in the low points (valleys) of the waves, where the washer seats flat on the solid deck */
     const valley=k=>dcx-Wr/2+2.67*(k+0.75), nearV=x=>valley(Math.round((x-valley(0))/2.67));
@@ -867,11 +1034,17 @@ function buildCoop(cfg, ctx){
 
   /* ---- 11. hardware cloth on the run end ---- */
   ctx.st=SK('mesh');
-  if(rim){ meshPanel(ctx,{name:'Run end hardware cloth',axis:'x',at:-0.05,u:[0,L],v:[yFB,boxTop]});
-    meshPanel(ctx,{name:'Back hardware cloth, run half',axis:'z',at:L+0.05,u:[0,cxm-T],v:[yFB,boxTop]});
-    fastN(ctx,'staple',Math.ceil(2*(cxm+boxTop-yFB)/2.5));
-    meshPanel(ctx,{name:'Box top hardware cloth',axis:'y',at:boxTop+0.05,u:[0,W],v:[0,L]});
-    fastN(ctx,'staple',Math.ceil(2*(W+L+L)/2.5)); }
+  if(rim){ const loop=(P,u0,u1,v0,v1)=>[[P(u0,v0),P(u1,v0)],[P(u1,v0),P(u1,v1)],[P(u1,v1),P(u0,v1)],[P(u0,v1),P(u0,v0)]], bk=cxm-T, vb=yFB+0.75, vt=boxTop-0.75;
+    an(['ms.m1'],['ms.t1']);
+    meshPanel(ctx,{name:'Run end hardware cloth',axis:'x',at:-0.05,u:[0,L],v:[yFB,boxTop],roll:'u',out:-1});
+    staples(ctx,loop((u,v)=>[-0.05,v,u],0.75,L-0.75,vb,vt),'-x');
+    an(['ms.m2'],['ms.t2']);
+    meshPanel(ctx,{name:'Back hardware cloth, run half',axis:'z',at:L+0.05,u:[0,bk],v:[yFB,boxTop],roll:'u'});
+    /* the last edge goes on the middle post beside the plywood, so its staples sit just inside the cloth's edge */
+    staples(ctx,[...loop((u,v)=>[u,v,L+0.05],0.75,bk+0.0,vb,vt),...extra.filter(q=>q[1]==='run').map(q=>[[q[0]+0.75,vb,L+0.05],[q[0]+0.75,vt,L+0.05]])],'z');
+    an(['ms.m3'],['ms.t3']);
+    meshPanel(ctx,{name:'Box top hardware cloth',axis:'y',at:boxTop+0.05,u:[0,W],v:[0,L],roll:'u'});
+    staples(ctx,[...loop((u,v)=>[u,boxTop+0.05,v],0.75,W-0.75,0.75,L-0.75),...[m0,...extra.map(q=>q[0])].map(x=>[[x+0.75,boxTop+0.05,T],[x+0.75,boxTop+0.05,L-T]])],'y'); }
   else if(out) meshPoly(ctx,{name:'Run end hardware cloth',at:-0.05,poly:[[0,yFB],[L,yFB],[L,wallTop(L)],[0,wallTop(0)]]});
   else meshPanel(ctx,{name:'Run end hardware cloth',axis:'x',at:-0.05,u:[0,L],v:[f1,yTB]});
   if(!rim) fastN(ctx,'staple', Math.ceil(2*(L+(wallTop(0)-f1))/2.5) + Math.ceil(braceEnds([T,L-T,f1+T,f2],true).len/3));
@@ -882,17 +1055,23 @@ function buildCoop(cfg, ctx){
     /* run door: hinged on the middle post (right edge), latching at the run-end corner post */
     const DROP=-(Math.PI-0.1);   /* open, the doors hang straight down in front of the stand, tipped out just enough for the latch hardware to clear the knee braces */
     const UR=rig(ctx,[jR-g8,yDB+g8,0],'Run door','x',DROP);   /* drops open on bottom hinges */
+    /* both doors are put together in front of the coop, then moved into their openings */
+    for(const g of ['runDoor','boxDoor']) mv('dr.hang',g,1.1,e=>mT(0,0,-14*(1-e)));
     { const dm={mat:'door',layer:'doors',parent:UR.pivot}, dw=udw, dh=udh;
+      an(['dr.r1',[0,0,-8],'runDoor'],['dr.r2','runDoor']);
       for(const xs of [[-dw,-dw+T],[-T,0]]) box(ctx,{...dm,name:'Run door stile (2×2)',x:xs,y:[0,dh],z:[0,dz],bom:lum(dh)});
       for(const ys of [[0,T],[dh-T,dh]]) box(ctx,{...dm,name:'Run door rail (2×2)',x:[-dw+T,-T],y:ys,z:[0,dz],bom:lum(dw-2*T)});
       for(const y of [0.75,dh-0.75]){ sc('scr25',[-dw,y,dz/2],'-x',UR.pivot); sc('scr25',[0,y,dz/2],'x',UR.pivot); }
       fastN(ctx,'brad',8);
-      meshPanel(ctx,{name:'Run door hardware cloth',axis:'z',at:dz+0.03,u:[-dw+0.1,-0.1],v:[0.1,dh-0.1],parent:UR.pivot});
-      fastN(ctx,'staple', Math.ceil(2*(dw+dh)/2.5)); }   /* no diagonal brace: the frame and the stapled hardware cloth keep it square */
+      an(['dr.r3',null,'runDoor'],['dr.r4','runDoor']);
+      meshPanel(ctx,{name:'Run door hardware cloth',axis:'z',at:dz+0.03,u:[-dw+0.1,-0.1],v:[0.1,dh-0.1],parent:UR.pivot,roll:'u-'});
+      { const z=dz+0.03, a=-dw+0.75, b=-0.75, c=0.75, d=dh-0.75; staples(ctx,[[[a,c,z],[b,c,z]],[[b,c,z],[b,d,z]],[[b,d,z],[a,d,z]],[[a,d,z],[a,c,z]]],'z',UR.pivot); } }   /* no diagonal brace: the frame and the stapled hardware cloth keep it square */
     /* box door: hinged on the divider/middle post (left edge), latching at the box-end corner post */
     const BR=rig(ctx,[jB+g8,yDB+g8,0],'Sleeping box door','x',DROP);
     { const bw=bdw, dh=udh, bm={mat:'wood',layer:'doors',parent:BR.pivot};
+      an(['dr.b2',[0,0,-9],'boxDoor'],['dr.b3','boxDoor']);
       box(ctx,{mat:'door',layer:'doors',name:'Sleeping box door (plywood)',x:[0,bw],y:[0,dh],z:[0,tb],parent:BR.pivot,bom:{k:'ply',th:tb,w:bw,h:dh}});
+      an(['dr.b1',[0,7,0],'boxDoor'],['dr.b3','boxDoor']);
       box(ctx,{...bm,name:'Box door stile (2×2, inside face)',x:[0.5,0.5+T],y:[T,dh-T],z:[tb,tb+T],bom:lum(dh-2*T)});
       box(ctx,{...bm,name:'Box door rail, bottom (2×2, inside face)',x:[0.5,bw],y:[0,T],z:[tb,tb+T],bom:lum(bw-0.5)});
       box(ctx,{...bm,name:'Box door rail, top (2×2, inside face)',x:[0.5,bw],y:[dh-T,dh],z:[tb,tb+T],bom:lum(bw-0.5)});   /* frame starts 1/2" in, clear of the divider's edge */
@@ -900,8 +1079,11 @@ function buildCoop(cfg, ctx){
       for(const y of [0.75,dh-0.75]) for(const x of along(0.5,bw,6,1.5)) sc('scr114',[x,y,0],'-z',BR.pivot); }
     ctx.st=SK('hang');
     /* both doors hinge along their bottom edge onto the front rim and drop open; the latch is at the top outer corner */
-    for(const xc of [-udw+4,-4]) bottomHinge(ctx,UR,xc,'scr114');
-    for(const xc of [3.5,bdw-3.5]) bottomHinge(ctx,BR,xc,'scr114');
+    an(['dr.h1',[0,0,-7]],['dr.h2']);
+    const mid=d=>d>42?[d/2]:[];   /* a wide door gets a third hinge */
+    for(const xc of [4,...mid(udw),udw-4]) bottomHinge(ctx,UR,xc-udw,'scr114');
+    for(const xc of [4,...mid(bdw),bdw-4]) bottomHinge(ctx,BR,xc,'scr114');
+    an(['dr.k1',[0,0,-7]],['dr.k2']);
     barrelBolt(ctx,UR,udw,udh-0.75,-1,'scr114');                          /* along the top rail; keeper on the run-end corner post */
     barrelBolt(ctx,BR,bdw,udh-0.75,1,'scr114');                           /* along the top rail; keeper on the box-end corner post */
   } else {
@@ -937,12 +1119,17 @@ function buildCoop(cfg, ctx){
 
   }
 
-  ctx.st='paint';
+  ctx.st='paint'; ctx.an={};
   /* the coop's inside space, for outside-only paint: run end to box-end wall, front frame (jambs excluded) to back wall, floor to the underside of the top or roof deck */
   ctx.interior=rim?{x0:0,x1:W,z1:L,zj:T,yLo:yLF,c0:boxTop+0.01,c1:0}:{x0:0,x1:W,z1:L,zj:T,yLo:yLF,c0:yTF+slope*T+0.01,c1:-slope};
   ctx.g={single:!out,W,L,tb,tf,H:yTB,yLF,yTF,yTB,f1,udw,udh,bdw,roofTop,deck:[rim?W+tb+2*T:W+2*tb,Lr],
     lowerClear:f2-yLF, clearFront:top-yLF, clearBack:(rim?boxTop:yTB)-T-yLF, pitch:Math.atan(slope)*180/Math.PI, pitch12:12*slope,
     box:[W-T-dx0-tb, L-2*T, dtop(L/2)-yLF], runArea:(dx0-T)*(L-2*T)/144, boxArea:(W-T-dx0-tb)*(L-2*T)/144};
+  /* the numbers the build steps quote */
+  if(rim) Object.assign(ctx.g,{T,rise,cxm,BH,F:yLF,yR0,all:W+tb+2*T,inL:L-2*T,studL:BH-2*T,joists,extra,post:cxm-T,cross:[[m0,'divider'],...extra],
+    legF:plane(0),legB:plane(L-3.5),kA:12*Math.SQRT2,kB:Math.min(9,(L-2*T)/2)*Math.SQRT2,footA:yR0-12,footB:yR0-Math.min(9,(L-2*T)/2),
+    divW:L-0.5,divH:BH-T,wallH:boxTop-yFB,backW:W-bx0,bk:cxm-T,steelN:Math.ceil((W+tb+2*T+1-2)/24),steelL:Lr+2,
+    hinges:[udw,bdw].map(d=>d>42?3:2),birds:Math.floor(ctx.g.boxArea/0.5+1e-6),dropGap:yDB+g8-udh});
   return ctx.g;
 }
 
@@ -1002,6 +1189,54 @@ function analyze(bom, fasten){
   out.total=Object.values(out.w).reduce((a,b)=>a+b,0);
   const ms=out.mod.run+out.mod.coop; out.mod.run+=fasten*out.mod.run/ms; out.mod.coop+=fasten*out.mod.coop/ms;
   return out;
+}
+
+/* ---------- drawings for the build steps ---------- */
+/* A board with pencil lines on it. marks: [{at, w, name}], measured from the `from` end; flip puts that end on the right, as it is in the 3D view */
+function beamSVG({len,from,to,flip,ends,marks}){
+  const w=340, pad=14, k=(w-2*pad)/len, px=v=>flip?w-pad-v*k:pad+v*k, bar=(a,b)=>{ const [x0,x1]=rng(px(a),px(b)); return [x0,x1-x0]; };
+  /* names go below, each on the first row where it does not run into another */
+  const place=(items,cw)=>{ const rows=[]; return items.map(([x,t])=>{ const hw=t.length*cw/2, cx=Math.min(w-4-hw,Math.max(4+hw,x)); let r=0; while((rows[r]||[]).some(([a,b])=>cx-hw<b+5&&cx+hw>a-5)) r++; (rows[r]=rows[r]||[]).push([cx-hw,cx+hw]); return [cx,r]; }); };
+  /* numbers sit in one row; crowded ones move sideways and a slanted line leads back to the mark */
+  const nums=marks.map(m=>({x:px(m.at),hw:fBig(m.at).length*3.95+3})), ord=nums.slice().sort((a,b)=>a.x-b.x);
+  let e=4; ord.forEach(n=>{ n.nx=Math.max(e+n.hw,n.x); e=n.nx+n.hw; }); e=w-4; ord.reverse().forEach(n=>{ n.nx=Math.min(e-n.hw,n.nx); e=n.nx-n.hw; });
+  const names=place(marks.map(m=>[px(m.at+(m.w||0)/2),m.name]),5.8);
+  const bot=Math.max(...names.map(n=>n[1])), y0=30, h=20, H=y0+h+20+bot*14+16;
+  let o=`<svg class="marks" viewBox="0 0 ${w} ${H}" role="img" aria-label="Marks measured from the ${from.toLowerCase()}: ${marks.map(m=>m.name+' at '+fBig(m.at)).join(', ')}">`;
+  { const [x,bw]=bar(0,len); o+=`<rect class="bd" x="${x}" y="${y0}" width="${bw}" height="${h}"/>`; }
+  if(ends) for(const e of [0,len-ends]){ const [x,bw]=bar(e,e+ends); o+=`<rect class="ft" x="${x}" y="${y0}" width="${bw}" height="${h}"/>`; }
+  marks.forEach((m,i)=>{ const x=px(m.at);
+    if(m.w){ const [a,bw]=bar(m.at,m.at+m.w); o+=`<path class="x" d="M${a} ${y0+3}L${a+bw} ${y0+h-3}M${a+bw} ${y0+3}L${a} ${y0+h-3}"/>`; }
+    const nx=nums[i].nx, ny=15, [tx,tr]=names[i];
+    o+=`<path class="ln" d="M${nx} ${ny+3}L${x} ${y0-3}V${y0+h}"/><text class="v" x="${nx}" y="${ny}" text-anchor="middle">${fBig(m.at)}</text><text x="${tx}" y="${y0+h+13+tr*14}" text-anchor="middle">${m.name}</text>`; });
+  const yb=H-5;
+  o+=`<text x="${flip?w-pad:pad}" y="${yb}" text-anchor="${flip?'end':'start'}">${flip?from+' ▸':'◂ '+from}</text><text x="${flip?pad:w-pad}" y="${yb}" text-anchor="${flip?'start':'end'}">${to}</text>`;
+  return o+'</svg>';
+}
+function dividerSVG(g){
+  const w=340, k=Math.min(210/g.divW,150/g.divH), x0=(w-g.divW*k)/2, y0=26, X=v=>x0+v*k, Y=v=>y0+(g.divH-v)*k, W=g.divW, H=g.divH, T=1.5, f=1;   /* front edge on the left; f: front notch */
+  const pt=[[f,0],[W-10,0],[W-10,8],[W-3,8],[W-3,0],[W-T,0],[W-T,T],[W,T],[W,H],[0,H],[0,T],[f,T]];
+  return `<svg class="marks" viewBox="0 0 ${w} ${Y(0)+34}" role="img" aria-label="Divider panel ${fBig(W)} by ${fBig(H)}, with a 7 by 8 inch pop hole 3 inches from the back">
+    <path class="bd" d="M${pt.map(([a,b])=>X(a)+' '+Y(b)).join('L')}Z"/>
+    <text class="v" x="${w/2}" y="17" text-anchor="middle">${fBig(W)}</text><text class="v" x="${X(W)+6}" y="${Y(H/2)+4}">${fBig(H)}</text>
+    <text class="v" x="${X(W-6.5)}" y="${Y(8)-5}" text-anchor="middle" style="fill:#23262b">7″</text><text class="v" x="${X(W-10)-4}" y="${Y(4)+4}" text-anchor="end" style="fill:#23262b">8″</text>
+    <text x="${X(W-6.5)}" y="${Y(4)+4}" text-anchor="middle">hole</text>
+    <path class="ln" d="M${X(W-3)} ${Y(0)+6}H${X(W)}"/><text class="v" x="${X(W-1.5)}" y="${Y(0)+20}" text-anchor="middle">3″</text>
+    <text x="${X(0)-6}" y="${Y(H/2)+4}" text-anchor="end">Front</text><text x="${X(W)+6}" y="${Y(H/2)+19}">Back</text><text x="${X(0)}" y="${Y(0)+20}">Notch both corners</text></svg>`;
+}
+const PIECE=[[/^Floor rim, side/,'side rim'],[/^Floor rim/,'floor rim'],[/^Floor joist/,'joist'],[/^Bottom plate/,'bottom plate'],[/^Top plate/,'top plate'],[/^Corner stud/,'corner stud'],[/middle post/,'middle stud'],[/^Back stud/,'extra stud'],[/^End stud/,'stud'],[/^Top cross/,'cross plate'],
+  [/^Sleeping box divider/,'divider'],[/^Run end hard/,'run end'],[/^Back hard/,'back of the run'],[/^Box top hard/,'top'],[/^Floor hard/,'floor'],[/^Run door hard/,'run door'],[/^Back wall/,'back of the box'],[/^End wall/,'box end'],[/^Box door rail/,'box door rail'],[/^Sleeping box door/,'box door'],[/^Leg/,'leg'],[/^Knee/,'brace'],[/^Brace spacer/,'spacer'],[/^Purlin/,'purlin'],[/^Corrugated/,'roof piece']];
+/* The pieces a step uses, grouped by material and size, straight from the geometry */
+function stepPieces(bom,key){
+  const rows=new Map(), short=n=>{ const r=PIECE.find(([re])=>re.test(n)); return r?r[1]:n.replace(/\s*\(.*\)/,'').toLowerCase(); };
+  bom.forEach(b=>{ if(b.step!==key) return; let mat,size,o;
+    if(b.k==='lum'){ mat=LUM_LABEL[b.size]+(b.pt?' treated':''); size=fBig(b.len); o=b.len; }
+    else if(b.k==='ply'){ mat='½″ plywood'; size=fBig(b.w)+' × '+fBig(b.h); o=b.w*b.h/10; }
+    else if(b.k==='mesh'){ mat='mesh'; size=fBig(b.w)+' × '+fBig(b.h); o=0; }
+    else if(b.k==='alum'){ mat='steel'; size=fBig(26)+' × '+fBig(b.len); o=0; }
+    else return;
+    const k=mat+'|'+size, r0=rows.get(k)||{mat,size,o,q:0,names:new Map()}; const q=b.pieces||1, n=short(b.name); r0.q+=q; r0.names.set(n,(r0.names.get(n)||0)+q); rows.set(k,r0); });
+  return [...rows.values()].sort((a,b)=>b.o-a.o).map(r=>`<li class="pc"><b class="n q">${r.q}×</b><b class="n">${r.size}</b><span>${r.mat}: ${[...r.names].map(([n,q])=>(r.names.size>1?q+' ':'')+n+(q>1?'s':'')).join(', ')}</span></li>`).join('');
 }
 
 /* ---------- the two designs ---------- */
@@ -1067,7 +1302,7 @@ const MODELS = {
       ['Fence staples','Hardware cloth on the run end and run door, every 2–3″.','staple'],
       ['Roofing screws with neoprene washers, 2″','Through the valleys of the steel into the top rails. 1½″ or longer reaches through the steel and the 7/16″ OSB well into the rails.','roof']],
     uses:{'2x4':'Front and back middle posts, laid flat','2x2':'Rails, floor joist and ledgers, run-end brace, divider cleats, door frames','1x2':'Door stops'},
-    cfgLabel:s=>'steel roof over OSB',
+    cfgLabel:s=>s.w?fIn(s.w)+' wide × '+fIn(s.d)+' deep':'steel roof over OSB',
     split:an=>'',
     specs:g=>[['Overall size',fIn(g.W+g.tb)+' wide × '+fIn(g.L+g.tb)+' deep; roof '+fIn(g.deck[0])+' × 30″'],['Height',fFt(g.roofTop)+' at the front'],
       ['Roof pitch','about '+g.pitch12.toFixed(1)+' in 12 ('+Math.round(g.pitch)+'°), sheds to the back'],['Floor height',fIn(g.yLF)+' off ground'],
@@ -1113,49 +1348,132 @@ const MODELS = {
 /* Outdoor coop on a 2x4 base: pressure-treated 2x4 legs, 2x4 floor rim joists and 45-degree 2x4 knee braces,
    instead of 2x2 posts-as-legs, stretchers, floor rails, lower middle posts and leg-zone braces. */
 MODELS.rim = (()=>{
-  const o=MODELS.outdoor, fix=t=>t.replace(/floor rails/g,'rim joists').replace(/floor rail/g,'rim joist').replace(/rail tops/g,'rim tops');
-  const keep=k=>{ const st=o.steps.find(x=>x[2]===k); return [st[0],fix(st[1]),k]; };
+  const o=MODELS.outdoor, N=v=>`<b class="n">${fBig(v)}</b>`, A2=(a,b)=>`<b class="n">${fBig(a)} × ${fBig(b)}</b>`;
+  /* Each step is [title, g => ({marks, does}), key].
+     marks: drawings of where to draw pencil lines. does: [short title, [details], animation phases], in the order they are done.
+     The list of pieces and the fastener count come from the geometry, so they are not written here. */
   const steps=[
-    ['Build the floor','Make a 68″ × 24″ frame of 2×2s: 68″ front and back rims, with 21″ side rims between them, fastened with one 3″ screw through the front or back rim into each end after two brads. Fit three 21″ 2×2 joists flush with the top, each with one 3″ screw through each rim into its end: one centred 31″ from the run end, under the divider, one in the middle of the run (centred about 16¼″ from the run end) and one in the middle of the sleeping box (centred 49″ from the run end). Predrill everything. Staple ½″ hardware cloth over the whole top, 68″ × 24″, pulled tight, with a fence staple every 2–3″ along the rims and all three joists.','floor'],
-    ['Build the front and back walls','Build the front and back walls flat on the bench, each from 2×2: a 68″ bottom plate and a 68″ top plate with 15″ studs between them, one at each end and one at the divider line with its box-side face 31″ from the run end. All the studs are 2×2. Drive one 3″ screw through each plate into each stud end after two 2″ brads, and check each wall is square. Stand both walls on the floor frame, over the mesh, flush with the outside, and screw each bottom plate down through the mesh into the rim with 3″ screws about every 8″.','frames'],
-    ['Build the end walls','Build the two end walls flat the same way: a 21″ bottom plate and a 21″ top plate with a 15″ 2×2 stud at each end. Set each one between the front and back walls on the side rim, screw its end studs to the corner studs with two 2½″ screws each, and screw its bottom plate down into the side rim with 3″ screws about every 8″. Last, fit a 21″ top cross plate over the divider line between the front and back top plates, with a 3″ screw through each into its end.','endwalls'],
-    ['Add the divider','Cut the divider from ½″ plywood, 23½″ × 16½″, with a 7″ × 8″ pop hole notched into the bottom edge 3″ from the back, and a 1½″ × 1½″ notch at the back bottom corner to clear the back bottom plate. Stand it on the mesh against the box-side faces of the two middle posts, its front edge ½″ back from the front of the box, so the box door\'s plywood closes against it like a door stop and its back edge flush with the back, and drive 1⅝″ screws through it into each post about every 6″. Its top fits snug under the top plates and the cross plate, with no gap.','divider'],
-    ['Add the wall mesh and plywood','Staple ½″ hardware cloth over the run, with a fence staple every 2–3″ along every edge: the run end (24″ × 19½″) and the run half of the back (29½″ × 19½″), each from the bottom of the floor rim to the box top, and the whole top (68″ × 24″), stapled to the top plates and the cross plate. Then close in the sleeping box with ½″ plywood and 1⅝″ screws about every 6″: the back (38½″ × 19½″, from the back middle post to the corner) and the end (24½″ × 19½″, lapping the back sheet\'s edge).','mesh'],
-    ['Attach the legs','Cut two 55⅜″ and two 49⅞″ pressure-treated 2×4 legs, measured to the long point, with each top cut at 15° across the 3½″ face, sloping down toward the back (a miter or circular saw does it). The front pair run up past the box to carry the front purlin; the back pair stop just above the box top. With a helper holding the box at its final height (floor 31″ up), set a leg at each corner against the outside of each end, its 3½″ face against the side rim and corner stud and flush with the box\'s front or back face; on the run end the legs go over the hardware cloth, on the box end over the plywood. Plumb each leg and fasten it with two screws into the side rim and three into the corner stud: 2½″ on the run end, 3″ on the box end so they reach through the plywood. Then cut eight pressure-treated 2×4 knee braces with both ends at 45°. Four are 17″ long: one under each end of the front and back rims, from the leg up to the rim\'s underside, toe-screwed into the leg and up into the rim with 2½″ screws. Four are 12¾″ long: one under each end of each side rim, its foot lapping the inside face of the leg and its top under the rim; drive two 2½″ screws through the leg into the foot, and toe-screw the top up into the rim.','legs'],
-    ['Add the roof','The roof is just two 71½″ 2×2 purlins and the steel; there are no rafters or roof rails, and no table-saw cuts. The angled leg tops set the slope. Lay the back purlin on the back leg tops, flush with the back of the box and the outside faces of the legs; its low back edge rests on the back wall\'s top plate. Drive 3″ screws down through it into each leg and into the top plate about every 12″. Lay the front purlin on the front leg tops, flush with the front, with two 3″ screws down into each leg. Cut two 8 ft steel panels into three 33″ pieces and lay them across the purlins, corrugations running down the slope, each overlapping the next by one corrugation and overhanging each purlin by about 3″. Drive the roofing screws through every other valley into each purlin, snugging the washers until they just bulge.','roof'],
-    ['Add the doors','Build each door ⅛″ smaller than its opening. Run door: a 2×2 frame, one 2½″ screw through each stile into each rail end after two brads, and hardware cloth stapled tight across the back, which keeps it square. Box door: ½″ plywood with a 2×2 frame on its inside face (top and bottom rails and a stile between them on the divider side), all set ½″ in from the divider-side edge so the plywood laps the divider\'s front edge, fastened with 1¼″ screws through the plywood. Both doors hinge along the bottom and drop open, swinging all the way down to hang flat against the front of the stand: two hinges per door, about 4″ in from each end, with the door leaf on the door\'s bottom rail (#8 × 1¼″ screws) and the other leaf on the front bottom plate below it, which is the sill the door closes onto. Screw a 3″ barrel bolt along each door\'s top rail at its outer end, the bolt sliding outward, with 1¼″ screws through the plate; close the door, mark where the bolt meets the outer corner stud, and screw the keeper there with its own screws. There are no door stops: the bolt holds each door shut, flush with the front.','doors'],
-    ['Paint','Prime and paint the outside to match the house: the frame, legs, roof frame and run door white, the plywood walls slate blue, the sleeping-box door red-brown. Leave the inside bare. Paint the pressure-treated legs and knee braces once they have dried out, usually a few weeks after purchase. Let the paint cure for a few days before the birds move in.','paint'],
-    ['Set it in place','Set the four legs on pavers or patio blocks, not soil, with the run end away from the prevailing wind. At under 5 ft tall on a 2 ft deep base it can blow over in a strong wind, so tie it down: strap or screw each back leg to a ground anchor or a heavy paver.','place']];
+    ['Build the floor',g=>({
+      marks:[{title:'Pencil marks: both '+fIn(g.W)+' rims',svg:beamSVG({len:g.W,from:'Run end',to:'Box end',flip:true,ends:g.T,marks:g.joists.map(([x,k])=>({at:x,w:g.T,name:k}))}),
+        list:[...g.joists.map(([x,k])=>[N(x),k==='divider'?'joist under the divider':'joist in the '+(k==='run'?'run':'sleeping box')])],
+        how:'Measure from the run end. Draw the line, then an ✕ on the box-end side of it, where the joist goes.'}],
+      does:[
+        ['Mark both rims together',['Lay the two rims side by side with their ends lined up.','Draw the marks above across both at once.'],['fl.rims','fl.marks']],
+        ['Line the pieces up on the front rim',['A side rim flush with each end.','A joist on each ✕, tops flush.'],['fl.apart','fl.joists']],
+        ['Screw through the front rim',['Each joint: predrill, 2 brads, then 1 × 3″ screw.'],['fl.s1']],
+        ['Bring in the back rim',['Same marks, tops flush.'],['fl.back']],
+        ['Screw through the back rim',['Each joint: 2 brads, then 1 × 3″ screw.'],['fl.s2']],
+        ['Check it is square',['Both diagonals should measure '+N(Math.hypot(g.W,g.L))+'.'],[]],
+        ['Roll out the hardware cloth',[A2(g.W,g.L)+', pulled tight, flush with the outside.'],['fl.mesh']],
+        ['Staple it down',['A staple every 2–3″ along the rims and every joist.'],['fl.st']]]}),'floor'],
+    ['Build the front and back walls',g=>{ const ex=g.extra.map(([x,k])=>({at:x,w:g.T,name:k+' (back only)'})); return {
+      marks:[{title:'Pencil marks: all four '+fIn(g.W)+' plates',svg:beamSVG({len:g.W,from:'Run end',to:'Box end',flip:true,ends:g.T,marks:[{at:g.post,w:g.T,name:'middle stud'},...ex].sort((a,b)=>a.at-b.at)}),
+        list:[[N(g.post),'middle stud, at the divider'],...g.extra.map(([x,k])=>[N(x),'extra stud in the '+(k==='run'?'run':'sleeping box')+', back wall only'])],
+        how:'Measure from the run end. The stud goes on the box-end side of the line.'}],
+      does:[
+        ['Lay out and mark the plates',['Build both walls flat on the ground.'],['fr.plates','fr.marks']],
+        ['Set the studs between the plates',['One flush with each end, and one on each ✕.','Studs are '+N(g.studL)+'.'],['fr.studs']],
+        ['Screw through the plates',['Each stud end: 2 brads, then 1 × 3″ screw.'],['fr.s1']],
+        ['Check each wall is square',['Both diagonals should measure '+N(Math.hypot(g.W,g.BH))+'.'],[]],
+        ['Stand the walls on the floor frame',['Over the mesh, flush with the outside.'],['fr.stand']],
+        ['Screw the walls down',['3″ screws about every 8″, through the bottom plate and mesh into the rim.'],['fr.s2']]]}; },'frames'],
+    ['Build the end walls',g=>({
+      marks:[{title:'Pencil marks: front and back top plates',svg:beamSVG({len:g.W,from:'Run end',to:'Box end',flip:true,marks:g.cross.map(([x,k])=>({at:x,w:g.T,name:k==='divider'?'cross plate':'extra'})).sort((a,b)=>a.at-b.at)}),
+        list:g.cross.map(([x,k])=>[N(x),k==='divider'?'cross plate over the divider':'extra cross plate over the '+(k==='run'?'run':'sleeping box')]),
+        how:'Measure from the run end. The cross plate goes on the box-end side of the line.'}],
+      does:[
+        ['Build both end walls flat',['A stud at each end, between the plates.','Each stud end: 2 brads, then 1 × 3″ screw.'],['ew.plates','ew.studs','ew.s1']],
+        ['Stand them between the front and back walls',['On the side rims, flush with the outside.'],['ew.stand']],
+        ['Screw the studs together',['2 × 2½″ screws through each end stud into the corner stud.',N(5)+' up from the bottom and '+N(5)+' down from the top.'],['ew.s2']],
+        ['Screw the bottom plates down',['3″ screws about every 8″ into the side rims.'],['ew.s3']],
+        [g.cross.length>1?'Fit the top cross plates':'Fit the top cross plate',['Between the front and back top plates, on the marks.','1 × 3″ screw through each plate into its end.'],['ew.marks','ew.cross','ew.s4']]]}),'endwalls'],
+    ['Add the divider',g=>({
+      marks:[{title:'Cut this from ½″ plywood',svg:dividerSVG(g),
+        list:[[A2(g.divW,g.divH),'overall'],[A2(7,8),'pop hole, bottom edge, 3″ from the back'],[A2(1.5,1.5),'notch, bottom back corner'],[A2(1,1.5),'notch, bottom front corner']],
+        how:'The two notches fit over the bottom plates.'}],
+      does:[
+        ['Cut the panel, notches and pop hole',[],['dv.show']],
+        ['Lower it in through the open top',['Turn it about 35° so it clears the top plates.'],['dv.drop']],
+        ['Swing it square against the middle studs',['On their sleeping-box side.','Front edge '+N(0.5)+' back from the front: the box door closes against it.','Back edge flush with the back.'],['dv.swing']],
+        ['Screw it to both studs',['1⅝″ screws about every 6″.'],['dv.s1']]]}),'divider'],
+    ['Add the wall mesh and plywood',g=>({
+      does:[
+        ['Mesh on the run end',[A2(g.L,g.wallH)+', bottom of the rim to the box top.','A staple every 2–3″ on every edge.'],['ms.m1','ms.t1']],
+        ['Mesh on the back of the run',[A2(g.bk,g.wallH)+', from the run end to the middle stud.'],['ms.m2','ms.t2']],
+        ['Mesh over the whole top',[A2(g.W,g.L)+', stapled to the top plates and '+(g.cross.length>1?'every cross plate.':'the cross plate.')],['ms.m3','ms.t3']],
+        ['Plywood on the back of the box',[A2(g.backW,g.wallH)+', from the middle stud to the corner.','1⅝″ screws about every 6″.'],['ms.p1','ms.s1']],
+        ['Plywood on the box end',[A2(g.L+g.tb,g.wallH)+', lapping the back sheet\'s edge.','1⅝″ screws about every 6″.'],['ms.p2','ms.s2']]]}),'mesh'],
+    ['Attach the legs',g=>({
+      marks:[{title:'Pencil marks: all four legs',svg:beamSVG({len:g.legF,from:'Foot',to:'Top',marks:[{at:g.footA,name:'long brace'},{at:g.footB,name:'short brace'},{at:g.yR0,name:'floor rim'}]}),
+        list:[[N(g.yR0),'bottom of the floor rim'],[N(g.footB),'bottom of the short (side) brace'],[N(g.footA),'bottom of the long (front or back) brace']],
+        how:'Measure up from the foot.'}],
+      does:[
+        ['Cut the legs and braces',['Leg tops: '+Math.round(g.pitch)+'° across the 3½″ face, sloping down toward the back. Lengths are to the long point.','Braces: 45° at both ends.'],[]],
+        ['Raise the box',['Prop it with the floor rims '+N(g.yR0)+' off the ground. Get a helper.'],['lg.lift']],
+        ['Screw on the legs',['Flush with the front or back, rim on its mark, plumb.','Each leg: 2 screws into the side rim, 3 into the corner stud.','Run end: 2½″ screws. Box end: 3″, to reach through the plywood.'],['lg.legs','lg.s1']],
+        ['Fit the 4 long braces',[N(g.kA)+' each, under the ends of the front and back rims.','Toe-screw both ends with 2½″ screws.'],['lg.b1','lg.s2']],
+        ['Box end only: add the spacers',['The plywood holds these legs '+N(g.tb)+' off the rim. A ½″ plywood spacer behind each short brace fills that gap, so the brace lines up under the rim.','Paint all their edges.'],['lg.sp']],
+        ['Fit the 4 short braces',[N(g.kB)+' each, directly under the side rims, foot against the leg'+' (or its spacer).','2 screws through the leg into the foot: 2½″ on the run end, 3″ on the box end.','Toe-screw the top up into the rim with a 2½″ screw.'],['lg.b2','lg.s3']]]}),'legs'],
+    ['Add the roof',g=>({
+      does:[
+        ['Set the back purlin',['On the back leg tops, flush with the back. Its low edge rests on the box.','3″ screws into each leg, and about every 12″ into the top plate.'],['rf.p1','rf.s1']],
+        ['Set the front purlin',['On the front leg tops, flush with the front.','1 × 3″ screw into each leg.'],['rf.p2','rf.s2']],
+        ['Cut the steel',['<b class="n">'+g.steelN+'</b> pieces, '+N(g.steelL)+' long.'],[]],
+        ['Lay the steel',['Corrugations run front to back.','Overlap each piece by at least one corrugation.','About '+N(3)+' past each purlin.'],['rf.steel']],
+        ['Screw it down',['Every other valley, into both purlins.','Stop when the washer just bulges.'],['rf.s3']]]}),'roof'],
+    ['Add the doors',g=>({
+      marks:[{title:'Pencil marks: bottom edge of each door',
+        list:[[N(4),'in from each end: centre of each hinge'],...(g.hinges[0]>2?[[N(g.udw/2),'middle hinge on the run door']]:[]),...(g.hinges[1]>2?[[N(g.bdw/2),'middle hinge on the box door']]:[])]}],
+      does:[
+        ['Build the run door frame',['Finished size '+A2(g.udw,g.udh)+', ⅛″ clear all round.','Each corner: 2 brads, then 1 × 2½″ screw through the stile.'],['dr.r1','dr.r2']],
+        ['Staple mesh across its back',['Pulled tight: it keeps the door square.'],['dr.r3','dr.r4']],
+        ['Build the box door',['Plywood '+A2(g.bdw,g.udh)+'.','2×2 frame on the inside, set '+N(0.5)+' in from the divider side, where the plywood laps the divider.','1¼″ screws through the plywood, about every 6″.'],['dr.b1','dr.b2','dr.b3']],
+        ['Hinge both doors at the bottom',['Door leaf: 1¼″ deck screws.','Leaf on the bottom plate: the screws that came with it.'],['dr.hang','dr.h1','dr.h2']],
+        ['Add the barrel bolts',['On the top rail, at the outer end.','Shut the door, mark where the bolt lands on the corner stud, and screw the keeper there.'],['dr.k1','dr.k2']],
+        ['Check the swing',['Both doors should drop open and shut flush.'],['dr.swing']]]}),'doors'],
+    ['Paint',g=>({
+      does:[
+        ['White: frame, legs and run door',['Wait until the pressure-treated wood is dry, usually a few weeks.'],['paint.trim']],
+        ['Slate blue: plywood walls',[],['paint.siding']],
+        ['Red-brown: box door',[],['paint.doorPaint']],
+        ['Leave the inside bare',['Let the paint cure a few days before the birds move in.'],[]]]}),'paint'],
+    ['Set it in place',g=>({
+      does:[
+        ['Set the legs on pavers',['Pavers or patio blocks, not soil.'],[]],
+        ['Turn the run end away from the wind',[],[]],
+        ['Tie it down',['It is '+fFt(g.roofTop)+' tall and only '+fIn(g.L)+' deep, so strong wind can tip it.','Strap each back leg to a ground anchor or a heavy paver.'],[]]]}),'place']];
   return Object.assign({},o,{
-    tab:'Outdoor coop', title:'Ten-Quail Coop: Box on a 2×4 Stand',
-    lede:'An 18″-tall coop box on a 2×2 floor frame, on four pressure-treated 2×4 legs; the front pair run up past it to carry a steel shed roof whose back rests on the box. The coop is about 6 ft wide with the legs and 2 ft deep; the sleeping box is 35″ × 21″ inside, just over 5 sq ft, or ½ sq ft per bird for ten quail. The floor and top are hardware cloth throughout. The sleeping box is plywood on its back and end; the run is hardware cloth on its end and back. The roof is steel on 2×2 purlins. Two front doors that hinge at the bottom and drop open, each shut with a barrel bolt.',
+    tab:'Outdoor coop', title:'Quail Coop: Box on a 2×4 Stand',
+    /* sizes the viewer can change, in inches; b (sleeping box) is limited by the width, see boxMax */
+    state:{w:71.5,d:24,h:18,f:31,b:35},
+    lede:g=>'A '+fIn(g.BH)+'-tall coop box on a 2×2 floor frame, on four pressure-treated 2×4 legs; the front pair run up past it to carry a steel shed roof whose back rests on the box. The coop is '+fFt(g.all)+' wide with the legs and '+fFt(g.L)+' deep; the sleeping box is '+fIn(g.box[0])+' × '+fIn(g.box[1])+' inside, '+g.boxArea.toFixed(1)+' sq ft, enough for '+g.birds+' quail at ½ sq ft each. The floor and top are hardware cloth throughout. The sleeping box is plywood on its back and end; the run is hardware cloth on its end and back. The roof is steel on 2×2 purlins. Two front doors that hinge at the bottom and drop open, each shut with a barrel bolt.',
     build:(cfg,ctx)=>buildCoop(Object.assign({},cfg,{outdoor:true,rim:true}),ctx),
     layers:[['framing','Framing'],['sheathing','Box plywood'],['mesh','Hardware cloth'],['roofing','Roofing'],['doors','Doors'],['hardware','Latches & hinges']],
     uses:{'2x4':'','2x2':'Floor rims, wall plates and studs, middle posts, purlins, floor joists, door frames','1x2':'Door stops'},
     ptUses:{'2x4':'Legs and knee braces'},
     specs:g=>[['Overall size',fIn(g.W+g.tb+3)+' wide (with the legs) × '+fIn(g.L+g.tb)+' deep; roof '+fIn(g.deck[0])+' × '+fIn(g.deck[1])],['Height',fFt(g.roofTop)+' at the front'],
-      ['Box','18″ tall, floor '+fIn(g.yLF)+' off ground'],['Roof','rests on the box at the back, 6″ above it at the front'],
+      ['Box',fIn(g.BH)+' tall, floor '+fIn(g.yLF)+' off ground'],['Roof','rests on the box at the back, '+fIn(g.rise)+' above it at the front'],
       ['Inside height',fIn(g.clearFront)],['Doors','run '+fIn(g.udw)+' × '+fIn(g.udh)+', box '+fIn(g.bdw)+' × '+fIn(g.udh)],
-      ['Sleeping box inside',fIn(g.box[0])+' × '+fIn(g.box[1])+', about '+fIn(g.box[2])+' tall: '+g.boxArea.toFixed(1)+' sq ft, '+(g.boxArea/10).toFixed(2)+' sq ft per bird for 10'],
-      ['Floor space',(g.runArea+g.boxArea).toFixed(1)+' sq ft in all ('+((g.runArea+g.boxArea)/10).toFixed(2)+' per bird for 10)']],
+      ['Sleeping box inside',fIn(g.box[0])+' × '+fIn(g.box[1])+', about '+fIn(g.box[2])+' tall: '+g.boxArea.toFixed(1)+' sq ft, '+'room for '+g.birds+' birds at ½ sq ft each'],
+      ['Floor space',(g.runArea+g.boxArea).toFixed(1)+' sq ft in all']],
     have:o.have.map(h=>h[2]==='scr3'?['#8 deck screws, 3″','Frame and rim joints, middle posts, floor joist, box top and roof rails, rafters, and the legs on the box end. Predrill the 2×2.','scr3']:
       h[2]==='roof'?['Roofing screws with neoprene washers, 2″','Through the valleys of the steel into the two purlins.','roof']:h),
     steps,
     cutNotes:[[/^Door stop/,'Inside the opening; the door closes against it'],[/threshold/,'On the mesh behind the front rim; toe-screwed into the rim'],
-      [/^Leg/,'Pressure-treated; top cut at 15°, long point given; the taller pair goes at the front; sits on a paver'],[/^Knee brace/,'Both ends cut at 45°'],[/^Floor rim/,'2×2'],
+      [/^Leg/,'Pressure-treated; top cut at the roof slope, long point given; the taller pair goes at the front; sits on a paver'],[/^Knee brace/,'Both ends cut at 45°'],[/^Floor rim/,'2×2'],
       [/^Floor joist/,'Top flush with the rim tops'],[/^Floor hardware cloth/,'Over the whole floor frame'],[/^Corner stud/,'Between the wall plates'],[/^End stud/,'Doubles the corner stud; screwed to it'],[/^Bottom plate|^Top plate/,'2×2, laid flat'],[/middle post/,'The divider screws to its box-side face'],
       [/^Purlin/,'Square 2×2, lying on the angled leg tops; flush with the outside faces of the legs'],
-      [/^Sleeping box divider/,'7″ × 8″ pop hole notched into the bottom edge, 3″ from the back edge'],[/^Run end hardware cloth|^Back hardware cloth/,'Bottom of the floor rim to the box top'],
+      [/^Sleeping box divider/,'7″ × 8″ pop hole notched into the bottom edge, 3″ from the back edge; notched over the bottom plates: 1″ × 1½″ at the front, 1½″ × 1½″ at the back'],[/^Brace spacer/,'Behind the foot of each short brace on the box end; both ends cut at 45° to match it'],[/^Run end hardware cloth|^Back hardware cloth/,'Bottom of the floor rim to the box top'],
       [/^Box top hardware cloth/,'Stapled to the top plates and the cross plate'],[/^Back wall/,'From the back middle post to the corner'],[/^End wall/,'Laps the back wall\'s edge'],
       [/door diagonal/,'Angled ends: mark off the door frame'],[/^Box door (stile|rail)/,'On the inside face, screwed through the plywood; set 1/2″ in from the divider side']],
     notes:(g,an)=>[
-      ['How it goes together','A 2 ft deep, 18″-tall box on a 2×2 floor frame, standing on four pressure-treated 2×4 legs; the front pair run up past it to carry a steel shed roof whose back rests on the box. The box is closed on its own, with hardware cloth over the whole top. The roof only keeps rain and sun off; its back purlin rests on the back wall\'s top plate and the front purlin is about 6″ above the box.'],
-      ['Long spans','At 68″ the front and back walls are long, but each is a plate-and-stud frame sitting on its rim, so the pair act together and stay stiff. The front purlin spans the full 71½″ between the front legs with nothing under it; that is fine for rain, but brush off heavy snow, or add a short 2×2 post from the front top plate up to the purlin\'s middle if snow load is a concern.'],
+      ['How it goes together','A '+fFt(g.L)+' deep, '+fIn(g.BH)+'-tall box on a 2×2 floor frame, standing on four pressure-treated 2×4 legs; the front pair run up past it to carry a steel shed roof whose back rests on the box. The box is closed on its own, with hardware cloth over the whole top. The roof only keeps rain and sun off; its back purlin rests on the back wall\'s top plate and the front purlin is about '+fIn(g.rise)+' above the box.'],
+      ['Long spans','At '+fIn(g.W)+' the front and back walls are long, but each is a plate-and-stud frame sitting on its rim, so the pair act together and stay stiff. The front purlin spans the full '+fIn(g.all)+' between the front legs with nothing under it; that is fine for rain, but brush off heavy snow, or add a short 2×2 post from the front top plate up to the purlin\'s middle if snow load is a concern.'],
       ['Roof','Corrugated steel on two 2×2 purlins, at about '+g.pitch12.toFixed(1)+' in 12 ('+Math.round(g.pitch)+'°). The leg tops are cut to that angle and the purlins lie on them; the back purlin\'s low edge rests on the back wall\'s top plate. There is no deck: the box has its own hardware-cloth top, so the roof only keeps rain and sun off.'],
-      ['Floor','½″ hardware cloth on the rim joists and three floor joists, so droppings fall through; clean under the coop now and then. Quail are light, but give them a small solid patch, like a board or a tray of sand, in the sleeping box to rest their feet.'],
-      ['Space','Sized for up to ten quail. The sleeping box is '+fIn(g.box[0])+' × '+fIn(g.box[1])+' inside, '+g.boxArea.toFixed(1)+' sq ft, so each bird gets at least ½ sq ft of shelter; with the run the floor is '+(g.runArea+g.boxArea).toFixed(1)+' sq ft in all.'],
+      ['Floor','½″ hardware cloth on the rims and '+g.joists.length+' floor joists, so droppings fall through; clean under the coop now and then. Quail are light, but give them a small solid patch, like a board or a tray of sand, in the sleeping box to rest their feet.'],
+      ['Space','Room for up to '+g.birds+' quail. The sleeping box is '+fIn(g.box[0])+' × '+fIn(g.box[1])+' inside, '+g.boxArea.toFixed(1)+' sq ft, at ½ sq ft of shelter per bird; with the run the floor is '+(g.runArea+g.boxArea).toFixed(1)+' sq ft in all.'],
       ['Legs','The four 2×4 legs and the eight knee braces are pressure-treated. Set the legs on pavers or patio blocks so they stay dry.'],
-      ['Plywood','One sheet of ½″ untreated plywood gives the sleeping box\'s back and end wall, the divider and the box door.'],
+      ['Plywood',an.ply['0.5'].sheets.length+(an.ply['0.5'].sheets.length>1?' sheets':' sheet')+' of ½″ untreated plywood for the sleeping box\'s back and end wall, the divider, the box door and the brace spacers.'],
       ['Wind and cold','Plywood closes the sleeping box on the back and end, and the roof covers it, which gives the birds a sheltered corner. The whole top, the run end, run back and run door are mesh. Set the coop with the run end away from the prevailing wind, and on cold days hang a tarp over the run end and front.'],
       ['Racking','The plywood on the sleeping box locks that end square; the mesh run end and run back have no braces, so the run relies on the frame joints and the plywood. Below the box, a 45° knee brace ties each leg to each rim it meets; above the box the legs are held by the roof frame. There are no bottom stretchers, so the legs\' feet are not tied together: tie the coop down as described in the last step.'],
       ['Predators','Raccoons, cats, rats, opossums and snakes. Plywood closes the sleeping box on the back and end; ½″ hardware cloth covers the whole floor, the whole top, the run end, the run half of the back, and the run door. Both doors sit flush with ⅛″ gaps and close with a barrel bolt. Raccoons can work a plain barrel bolt open, so turn the handle down into its notch every time, or add a clip through it.'],
@@ -1170,7 +1488,7 @@ let MK = 'rim';
 const M = () => MODELS[MK];
 const runtime = {open:false};
 for(const k in MODELS){ MODELS[k].layerState={}; MODELS[k].layers.forEach(([l])=>MODELS[k].layerState[l]=true); }
-function dryWeight(model, cfg){ const ctx={dry:true,parts:[],bom:[],pivots:[]}; model.build(cfg,ctx); return analyze(ctx.bom, model.fasten).total; }
+function dryWeight(model, cfg){ const ctx={dry:true,parts:[],bom:[],pivots:[],moves:[]}; model.build(cfg,ctx); return analyze(ctx.bom, model.fasten).total; }
 
 const stage=$('#stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -1225,29 +1543,109 @@ function rebuild(){
   clearPick();
   holder.children.slice().forEach(c=>{ c.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); holder.remove(c); });
   const root=new THREE.Group(); root.rotation.y=Math.PI;
-  const ctx={dry:false,root,parts:[],bom:[],pivots:[],paintAll:M().paintAll}; M().build(M().state,ctx);
+  const ctx={dry:false,root,parts:[],bom:[],pivots:[],moves:[],paintAll:M().paintAll}; M().build(M().state,ctx);
   root.position.set(ctx.g.W/2,0,ctx.g.L/2); holder.add(root); holder.updateMatrixWorld(true); markPaint(ctx);
   person.position.set(-(ctx.g.W/2+38),0,ctx.g.L/2-6);   /* beside the front corner, toward the camera; the child stands between the adult and the coop */
-  current=ctx; current.an=analyze(ctx.bom, M().fasten);
+  current=ctx; ctx.root=root; current.an=analyze(ctx.bom, M().fasten);
   const rules=M().stepRules||[], keys=M().steps.map(st=>st[2]);
   ctx.parts.forEach(pt=>{ const ki=keys.indexOf(pt.userData.stepKey); if(ki>=0){ pt.userData.step=ki; return; } const r=rules.find(([re])=>re.test(pt.userData.name)); pt.userData.step = r ? r[1] : (M().steps.length-1); });
-  applyLayers(); setDoors(); renderPanel(); dirty=true;
+  stopAnim(); applyLayers(); setDoors(); renderPanel(); dirty=true;
 }
-let buildStep=-1;
+let buildStep=-1, progScrollUntil=0;
 function applyLayers(){ if(!current) return; const ls=M().layerState;
   /* paint shows only from the Paint step on (or in the finished view); earlier steps show bare wood, so pressure-treated parts stand out */
   /* framing only: bare wood and every screw that goes into the frame */
   const fo=M().layers.every(([k])=>!!ls[k]===(k==='framing'));
   const pi=M().steps.findIndex(st=>st[0]==='Paint'), painted = !fo && (buildStep<0 || pi<0 || buildStep>=pi);
   if(selected) clearPick();
-  current.parts.forEach(m=>{ m.visible=!!ls[m.userData.layer] && (buildStep<0 || m.userData.step<=buildStep);
+  current.parts.forEach(m=>{
+    if(m.userData.layer==='mark'){ m.visible=m.userData.vis=buildStep>=0&&m.userData.step===buildStep; return; }   /* pencil marks show in their own step only */
+    m.visible=!!ls[m.userData.layer] && (buildStep<0 || m.userData.step<=buildStep);
     m.material = painted ? m.userData.paintMat : m.userData.rawMat;
     if(m.userData.layer==='fast'){ const onDoor=/^(doors|hang)$/.test(m.userData.stepKey);
-      m.visible = (buildStep>=0 ? m.userData.step<=buildStep : fo) && !(fo && onDoor);
+      m.visible = (buildStep>=0 ? m.userData.step<=buildStep : fo) && !(fo && (onDoor||m.userData.staples));
       m.material = buildStep>=0 && m.userData.step===buildStep ? MAT.fastNow : MAT.fast; }
-    m.children.forEach(c=>{ if(c.isLineSegments) c.material=(painted&&c.userData.painted)?PAINT_EDGE:EDGE_MAT; }); });
-  dirty=true; }
+    m.children.forEach(c=>{ if(c.isLineSegments) c.material=(painted&&c.userData.painted)?PAINT_EDGE:EDGE_MAT; }); m.userData.vis=m.visible; });
+  holder.position.y=liftOf(buildStep); if(anim) poseAnim(); dirty=true; }
 function setDoors(){ if(!current) return; current.pivots.forEach(d=>{ d.p.rotation[d.axis]=d.open*doorT; }); dirty=true; }
+
+/* ---------- ANIMATION: each build step plays its whole sequence, in the order of its list ----------
+   A step's `does` items name phases; buildCoop tags every part and screw with the phase it arrives in (ctx.an) and adds group moves (ctx.moves).
+   The timeline is worked out from those tags, and poseAnim() places everything for one moment in it, so nothing here depends on the coop's size. */
+const STEP_OF={fl:'floor',fr:'frames',ew:'endwalls',dv:'divider',ms:'mesh',lg:'legs',rf:'roof',dr:'doors',paint:'paint'};
+let anim=null;
+/* until the legs go on, the box is built on the ground */
+function liftOf(i){ const k=M().steps.findIndex(st=>st[2]==='legs'); return i>=0&&i<k&&current?-current.g.yR0:0; }
+const clamp01=v=>Math.max(0,Math.min(1,v)), easeOut=e=>1-Math.pow(1-e,3), easeIO=e=>e*e*(3-2*e);
+function buildAnim(i){
+  const does=M().steps[i][1](current.g).does, mine=current.parts.filter(p=>p.userData.step===i), items=[], moves=[], subs=[]; let t=0.5;
+  does.forEach(([title,,keys])=>{ const t0=t;
+    keys.forEach(key=>{ let end=t;
+      current.moves.filter(v=>v.key===key).forEach(v=>{ moves.push({...v,t0:t}); end=Math.max(end,t+v.dur); });
+      if(key==='dr.swing'){ moves.push({grp:'swing',t0:t,dur:2.6}); end=t+2.6; }
+      if(key.startsWith('paint.')){ const mat=MAT[key.slice(6)]; current.parts.filter(p=>p.userData.paintMat===mat&&p.userData.rawMat!==mat).forEach((m,j,a)=>{ const at=t+1.4*j/a.length; items.push({m,kind:'paint',t0:at,dur:0.01}); end=Math.max(end,at); }); }
+      const ps=mine.filter(p=>p.userData.key===key), n=ps.length;
+      ps.forEach((m,j)=>{ const u=m.userData, kind=u.roll?'roll':u.staples?'staples':u.shank?'screw':u.layer==='mark'?'mark':'part';
+        const dur={roll:1.5,staples:0.9,screw:0.6,mark:0.25,part:0.8}[kind], gap=kind==='roll'||kind==='staples'?0:Math.min({screw:0.16,mark:0.2,part:0.14}[kind],1.5/n);
+        items.push({m,kind,t0:t+j*gap,dur}); end=Math.max(end,t+j*gap+dur); });
+      if(end>t) t=end+0.15; });
+    if(t===t0) t+=1.6;   /* nothing to show: leave time to read it */
+    subs.push({title,t0,t1:t}); t+=0.35; });
+  return items.length||moves.length ? {i,items,moves,subs,t:0,end:t+0.3,playing:true,sub:-1} : null;
+}
+const M1=new THREE.Matrix4(), M2=new THREE.Matrix4();
+function setPose(m,e,G){
+  const f=m.userData.from, k=1-e; M1.makeTranslation(f?f[0]*k:0,f?f[1]*k:0,f?f[2]*k:0); if(G) M1.premultiply(G);
+  if(m.userData.home){ const h=m.userData.home; m.position.set(h.x,h.y,h.z).applyMatrix4(M1); return; }   /* number labels always face the camera */
+  M1.decompose(m.position,m.quaternion,m.scale);
+}
+function setRoll(m,e){
+  const r=m.userData.roll, g=m.geometry, k=Math.round(e*r.N);
+  g.setDrawRange(r.rev?6*(r.N-k):0,6*k); r.mesh.visible=e>0&&e<1; if(!r.mesh.visible) return;
+  /* put the roll on the leading edge; it gets thinner as the cloth runs out */
+  const P=g.attributes.position, c=r.rev?r.N-k:k, A=new THREE.Vector3().fromBufferAttribute(P,r.byU?c:2*c), B=new THREE.Vector3().fromBufferAttribute(P,r.byU?r.N+1+c:2*c+1), rad=0.4+1.3*Math.sqrt(1-e);
+  r.mesh.position.copy(A).add(B).multiplyScalar(0.5).addScaledVector(r.n,rad); r.mesh.scale.set(rad,1,rad);
+  r.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.sub(A).normalize());
+}
+function restPart(m){ const u=m.userData; setPose(m,1,null); if(u.shank) u.shank.visible=false; if(u.staples) m.count=u.staples; if(u.roll){ m.geometry.setDrawRange(0,Infinity); u.roll.mesh.visible=false; } }
+function poseAnim(){
+  const t=anim.t, G={}; let door=0;
+  anim.moves.forEach(v=>{ const e=clamp01((t-v.t0)/v.dur);
+    if(v.grp==='*') holder.position.y=mixN(-current.g.yR0,0,easeIO(e));
+    else if(v.grp==='swing') door=Math.sin(Math.PI*easeIO(e));
+    else if(!G[v.grp]||t>=v.t0) G[v.grp]=v.pose(easeIO(e)); });
+  anim.items.forEach(({m,kind,t0,dur})=>{ const u=m.userData, e=clamp01((t-t0)/dur);
+    if(kind==='paint'){ m.material=e>0?u.paintMat:u.rawMat; m.children.forEach(c=>{ if(c.isLineSegments) c.material=e>0&&c.userData.painted?PAINT_EDGE:EDGE_MAT; }); return; }
+    m.visible=u.vis&&(e>0);
+    if(!m.visible) return;
+    setPose(m, kind==='screw'?easeIO(e):kind==='part'?easeOut(e):1, G[u.grp]);
+    if(u.shank) u.shank.visible=e<1;
+    if(u.roll) setRoll(m,easeIO(e));
+    if(u.staples) m.count=Math.ceil(u.staples*e); });
+  doorT=door; current.pivots.forEach(d=>{ d.p.rotation[d.axis]=d.open*doorT; });
+  dirty=true;
+}
+const mixN=(a,b,e)=>a+(b-a)*e;
+/* leave everything as it is at the end of the step */
+function stopAnim(){ if(anim){ anim=null; if(current){ current.parts.forEach(restPart); applyLayers(); } } showCaption(); }
+function playStep(i,force){
+  stopAnim(); if(i<0||!current) return;
+  if(reduceMotion&&!force) return;   /* the finished step shows until Replay is pressed */
+  anim=buildAnim(i); if(anim) poseAnim(); showCaption();
+}
+function showCaption(){
+  const cap=$('#cap'), can=buildStep>=0&&M().steps[buildStep][2]!=='place'; cap.hidden=!can; if(!can) return;
+  const k=anim?anim.subs.findIndex(x=>anim.t<x.t1+0.35):-1, sub=anim?anim.subs[k<0?anim.subs.length-1:k]:null;
+  $('#capText').textContent = sub ? (anim.subs.indexOf(sub)+1)+'. '+sub.title : 'Step '+(buildStep+1)+' done';
+  $('#capBtn').textContent = !anim ? 'Replay' : anim.playing ? 'Pause' : 'Play';
+  document.querySelectorAll('#steps > li').forEach((li,i)=>li.querySelectorAll('.do > li').forEach((x,j)=>x.classList.toggle('now',!!sub&&i===buildStep&&j===anim.subs.indexOf(sub))));
+}
+function tickAnim(dt){
+  if(!anim||!anim.playing) return;
+  anim.t+=dt; if(anim.t>=anim.end){ stopAnim(); return; }
+  poseAnim(); const k=anim.subs.findIndex(x=>anim.t<x.t1+0.35); if(k!==anim.sub){ anim.sub=k; showCaption(); }
+}
+$('#capBtn').addEventListener('click',()=>{ if(!anim) playStep(buildStep,true); else { anim.playing=!anim.playing; showCaption(); } });
 
 /* camera views */
 const VIEWS={iso:[0.62,0.40,0.68],front:[0,0.10,1],side:[-1,0.10,0.001],back:[0,0.10,-1],top:[0.001,1,0.002]};
@@ -1265,15 +1663,22 @@ const STEP_VIEWS={floor:[0.32,0.62,1], frames:[0.6,0.5,0.85], endwalls:[-0.6,0.5
    the clear area above the controls along the bottom of the view. */
 function fitVisible(instant, dirIn){
   if(!current) return;
+  const y0=holder.position.y; holder.position.y=liftOf(buildStep);   /* frame the end of the step, even if the box is still on its way up */
   holder.updateMatrixWorld(true);
-  const box=new THREE.Box3(), b=new THREE.Box3();
-  current.parts.forEach(m=>{ if(!m.visible||m.userData.layer==='fast') return; let o=m.parent, ok=true; while(o){ if(o.visible===false){ ok=false; break; } o=o.parent; } if(!ok) return; b.setFromObject(m); box.union(b); });
+  const box=new THREE.Box3(), b=new THREE.Box3(), M4=new THREE.Matrix4();
+  /* every part at rest, plus where its group starts out in this step (walls lying flat, doors held out in front) */
+  const first={}; if(buildStep>=0){ const key=M().steps[buildStep][2]; current.moves.forEach(v=>{ if(STEP_OF[v.key.split('.')[0]]===key && v.grp!=='*' && !first[v.grp]) first[v.grp]=v.pose(0); }); }
+  current.parts.forEach(m=>{ const u=m.userData; if(!u.vis||u.layer==='fast'||u.layer==='mark') return;
+    const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox();
+    box.union(b.copy(g.boundingBox).applyMatrix4(m.parent.matrixWorld));
+    if(u.step===buildStep && first[u.grp]) box.union(b.copy(g.boundingBox).applyMatrix4(M4.multiplyMatrices(m.parent.matrixWorld,first[u.grp]))); });
+  holder.position.y=y0; holder.updateMatrixWorld(true);
   if(person.visible){ person.updateMatrixWorld(true); box.union(b.setFromObject(person)); }   /* include the person figure when it is showing */
   if(box.isEmpty()) return;
   const dir=(dirIn?new THREE.Vector3(...dirIn):camera.position.clone().sub(controls.target)).normalize();
   const right=new THREE.Vector3(0,1,0).cross(dir).normalize(), up=dir.clone().cross(right).normalize();
   const sr=stage.getBoundingClientRect(), vb=document.querySelector('.viewbar'), H=Math.max(sr.height,1);
-  const inset=vb?Math.max(0,sr.bottom-vb.getBoundingClientRect().top+2):0, fr=Math.max(0.4,(H-inset)/H);
+  const inset=vb?Math.max(0,sr.bottom-vb.getBoundingClientRect().top+2):0, cap=buildStep>=0?48:0, fr=Math.max(0.4,(H-inset-cap)/H);   /* cap: the caption along the top while a step is showing */
   const vf=camera.fov*Math.PI/180, ty=Math.tan(vf/2), tx=ty*camera.aspect, tyu=ty*fr;
   /* the box's corners, in the camera's right/up/back frame around the box centre */
   const c0=box.getCenter(new THREE.Vector3()), pts=[];
@@ -1288,7 +1693,7 @@ function fitVisible(instant, dirIn){
     cx+=(x0+x1)/2; cy+=(y0+y1)/2;
   }
   const wpp=2*d*ty/H;   /* world units per pixel at the target: shift down so the outline sits centred above the controls */
-  const c=c0.clone().addScaledVector(right,cx).addScaledVector(up,cy-wpp*inset/2);
+  const c=c0.clone().addScaledVector(right,cx).addScaledVector(up,cy-wpp*(inset-cap)/2);
   const to=c.clone().addScaledVector(dir,d);
   if(instant||reduceMotion){ camera.position.copy(to); controls.target.copy(c); tween=null; dirty=true; return; }
   tween={from:camera.position.clone(), to, tf:controls.target.clone(), tt:c.clone(), t0:performance.now()};
@@ -1298,8 +1703,10 @@ function fitAll(instant){ fitVisible(instant); }
 function resize(){ const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/Math.max(r.height,1); camera.updateProjectionMatrix(); dirty=true; }
 new ResizeObserver(resize).observe(stage);
 
+let lastT=0;
 function loop(now){
   requestAnimationFrame(loop);
+  tickAnim(Math.min(0.05,Math.max(0,(now-lastT)/1000))); lastT=now;
   if(tween){ const t=Math.min(1,(now-tween.t0)/650); const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; const tg=tween.tt||TGT();
     const a=tween.from.clone().sub(tween.tf), b=tween.to.clone().sub(tg);
     const len=a.length()+(b.length()-a.length())*e;
@@ -1308,9 +1715,11 @@ function loop(now){
     let daz=Math.atan2(bn.x,bn.z)-az0; daz=Math.atan2(Math.sin(daz),Math.cos(daz));
     const az=az0+daz*e, el=el0+(el1-el0)*e, dir=new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
     controls.target.lerpVectors(tween.tf,tg,e); camera.position.copy(controls.target).add(dir.multiplyScalar(len)); if(t>=1) tween=null; dirty=true; }
-  const tgt=runtime.open?1:0; if(Math.abs(doorT-tgt)>0.001){ doorT = reduceMotion ? tgt : doorT+(tgt-doorT)*0.14; setDoors(); }
+  const tgt=runtime.open?1:0; if(!anim && Math.abs(doorT-tgt)>0.001){ doorT = reduceMotion ? tgt : doorT+(tgt-doorT)*0.14; setDoors(); }
   if(controls.update()) dirty=true;
   person.rotation.y=Math.atan2(camera.position.x-person.position.x, camera.position.z-person.position.z);
+  /* number labels keep the same size on screen at any zoom */
+  if(dirty && buildStep>=0){ const h=Math.tan(camera.fov*Math.PI/360)*2*(stage.clientWidth<600?19:25)/Math.max(1,stage.clientHeight); current.parts.forEach(m=>{ if(m.isSprite) m.scale.set(h*m.userData.aspect,h,1); }); }
   if(dirty){ renderer.render(scene,camera); dirty=false; }
 }
 
@@ -1320,7 +1729,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{ downAt=[e.clientX,e.clie
 renderer.domElement.addEventListener('pointerup',e=>{
   if(!downAt || Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5) return; downAt=null;
   const r=renderer.domElement.getBoundingClientRect(); ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1, y:-(e.clientY-r.top)/r.height*2+1},camera);
-  const vis=current.parts.filter(p=>p.visible);
+  const vis=current.parts.filter(p=>p.visible&&p.userData.layer!=='mark');
   const hit=ray.intersectObjects(vis.filter(p=>p.userData.layer!=='mesh'),false)[0] || ray.intersectObjects(vis.filter(p=>p.userData.layer==='mesh'),false)[0];
   hit ? pick(hit.object) : clearPick();
 });
@@ -1346,7 +1755,7 @@ function setModel(k, push){
   renderModelTabs(); renderHeader(); renderLayers(); renderOptions();
   if(changed){ buildStep=-1; rebuild(); goView('iso', !push); }
 }
-function renderHeader(){ const m=M(); $('#lede').textContent=m.lede; $('#cmpNote').textContent=m.compare?m.compare.note:''; $('#cmpWrap').hidden=!m.compare; $('#optSection').hidden=!m.options.length; }
+function renderHeader(){ const m=M(); if(current) $('#lede').textContent=m.lede(current.g); $('#cmpNote').textContent=m.compare?m.compare.note:''; $('#cmpWrap').hidden=!m.compare; $('#optSection').hidden=!m.options.length; }
 function renderLayers(){
   const el=$('#layers'), m=M(), ls=m.layerState, all=m.layers.map(l=>l[0]);
   const on = all.every(k=>ls[k]===(k==='framing'));
@@ -1385,6 +1794,55 @@ function renderPanel(){
 }
 $('#cmp').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const m=M(), c=m.compare;
   const num=k=>(m.options.find(o=>o.key===k)||{}).num; m.state[c.row]=num(c.row)?+b.dataset.r:b.dataset.r; m.state[c.col]=num(c.col)?+b.dataset.c:b.dataset.c; renderOptions(); rebuild(); });
+
+/* ---------- SIZE: the sizes the viewer can change; everything else is worked out from them in buildCoop ---------- */
+const SIZE=[
+  {k:'w',label:'Total width',note:'outside of the legs',min:48,max:96},                 /* 96: the purlins are cut from one 8 ft board */
+  {k:'b',label:'Sleeping box width',note:'inside; the run gets the rest',min:14,max:60},
+  {k:'d',label:'Depth',note:'front to back of the frame',min:20,max:36},                /* 36: the widest hardware cloth */
+  {k:'h',label:'Box height',note:'floor to the top of the box',min:14,max:24},
+  {k:'f',label:'Floor height',note:'off the ground',min:18,max:40}];
+const DEF=Object.assign({},M().state);
+const want=Object.assign({},DEF);   /* what was asked for: a sleeping box that no longer fits comes back when the coop gets wider again */
+const boxMax=w=>w-22.5;             /* leaves the run door at least 14" wide */
+const snap=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v*2)/2));
+function applySize(){
+  const st=M().state; SIZE.forEach(z=>{ const v=+want[z.k]; want[z.k]=snap(Number.isFinite(v)?v:DEF[z.k],z.min,z.max); st[z.k]=want[z.k]; });
+  st.b=Math.min(st.b,boxMax(st.w));
+}
+try{ const v=JSON.parse(localStorage.getItem('coopSize')||'{}')||{}; SIZE.forEach(z=>{ if(typeof v[z.k]==='number') want[z.k]=v[z.k]; }); }catch(_){}
+applySize();
+const isDef=()=>SIZE.every(z=>M().state[z.k]===DEF[z.k]);
+function sizeRows(){
+  $('#sizeBody').innerHTML=SIZE.map(z=>`<div class="row"><label for="sz-${z.k}">${z.label}<small>${z.note}</small></label><span class="num"><input type="number" id="sz-${z.k}" data-k="${z.k}" step="0.5" min="${z.min}" max="${z.max}" inputmode="decimal">in</span><input type="range" id="sr-${z.k}" data-k="${z.k}" step="0.5" min="${z.min}" max="${z.max}" aria-label="${z.label}, inches"></div>`).join('')
+    +'<div id="sizeWarn" aria-live="polite" style="display:contents"></div><button type="button" class="linkbtn" id="sizeReset" style="align-self:flex-start">Back to the original size</button>';
+}
+function syncSize(typing){
+  const st=M().state, g=current.g;
+  SIZE.forEach(z=>{ const n=$('#sz-'+z.k), r=$('#sr-'+z.k), mx=z.k==='b'?Math.min(z.max,boxMax(st.w)):z.max; n.max=r.max=mx; r.value=st[z.k]; if(typing!==n) n.value=st[z.k]; });
+  $('#sizeText').textContent=fIn(st.w)+' wide × '+fIn(st.d)+' deep, room for '+g.birds+(isDef()?'':' (changed)');
+  $('#sizeReset').hidden=isDef();
+  const w=[];
+  if(want.b>st.b) w.push('The sleeping box is held to '+fIn(st.b)+' so the run door stays at least 14″ wide.');
+  if(g.dropGap<1) w.push('The doors will touch the ground when they drop open. Raise the floor or lower the box.');
+  if(st.w>80) w.push('Over 80″ wide, add a short 2×2 post under the middle of the front purlin.');
+  $('#sizeWarn').innerHTML=w.map(x=>`<p class="warn">${x}</p>`).join('');
+}
+let sizeRaf=0;
+function sizeChanged(typing){
+  applySize(); try{ localStorage.setItem('coopSize',JSON.stringify(want)); }catch(_){}
+  if(sizeRaf) return;
+  sizeRaf=requestAnimationFrame(()=>{ sizeRaf=0; progScrollUntil=performance.now()+400;   /* the list redraws under the reader: do not let that change the step */
+    rebuild(); syncSize(typing); fitVisible(true); });
+}
+function openSizer(on){ $('#sizeBody').hidden=!on; $('#sizeToggle').setAttribute('aria-expanded',on); $('#sizeBtn').textContent=on?'Done':'Adjust size'; progScrollUntil=performance.now()+400; }
+sizeRows();
+$('#sizeToggle').addEventListener('click',()=>{ openSizer($('#sizeBody').hidden); if($('#sizeBody').hidden&&buildStep>=0) scrollStepIntoPanel(buildStep); });
+$('#sizeBody').addEventListener('input',e=>{ const t=e.target, z=SIZE.find(x=>x.k===t.dataset.k); if(!z) return; const v=parseFloat(t.value);
+  if(t.type==='number' && !(v>=z.min&&v<=+t.max)) return;   /* still typing: wait for a number in range */
+  want[z.k]=v; sizeChanged(t); });
+$('#sizeBody').addEventListener('change',e=>{ const t=e.target; if(!t.dataset.k||t.type!=='number') return; const v=parseFloat(t.value); if(Number.isFinite(v)) want[t.dataset.k]=v; sizeChanged(); });
+$('#sizeReset').addEventListener('click',()=>{ Object.assign(want,DEF); sizeChanged(); });
 
 /* Lowe's links and estimated prices. Lowe's only shows a price for a chosen store, so these are estimates the viewer can overwrite. */
 const LS=q=>'https://www.lowes.com/search?searchTerm='+encodeURIComponent(q);
@@ -1495,30 +1953,36 @@ function stepFast(key){
 }
 function renderSteps(){
   const st=M().steps;
-  $('#steps').innerHTML=st.map(([t,d,k],i)=>{ const fx=stepFast(k); return `<li class="${i===buildStep?'on':''}"><b>${t}</b><p>${d}</p>${fx?`<p class="fx"><b>Fasteners:</b> ${fx}</p>`:''}<button type="button" data-s="${i}" aria-pressed="${i===buildStep}">${i===buildStep?'Showing in 3D':'Show in 3D'}</button></li>`; }).join('');
+  $('#steps').innerHTML=st.map(([t,d,k],i)=>{ const fx=stepFast(k), c=d(current.g), pc=stepPieces(current.bom,k), on=i===buildStep;
+    return `<li class="${on?'on':''}"><b>${t}</b>`
+      +(pc?`<div><h4>Pieces</h4><ul class="need">${pc}</ul></div>`:'')
+      +(c.marks||[]).map(m=>`<div><h4>${m.title}</h4>${m.svg||''}<ul class="need">${m.list.map(([v,n])=>`<li>${v}<span>${n}</span></li>`).join('')}</ul>${m.how?`<p style="margin-top:5px">${m.how}</p>`:''}</div>`).join('')
+      +`<div><h4>Do this</h4><ol class="do">${c.does.map(([h,ds])=>`<li><strong>${h}</strong>${ds.length?`<ul>${ds.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`
+      +(fx?`<p class="fx"><b>Fasteners:</b> ${fx}</p>`:'')
+      +`<button type="button" data-s="${i}" aria-pressed="${on}">${on?(k==='place'?'Showing in 3D':'Replay animation'):'Show in 3D'}</button></li>`; }).join('');
   const pill=$('#stepPill'); pill.hidden = true;   /* steps are driven by scrolling the list, not by a navigator on the model */
   if(buildStep>=0){ $('#stepName').textContent='Step '+(buildStep+1)+' of '+st.length+': '+st[buildStep][0]; $('#stepPrev').disabled=buildStep===0; $('#stepNext').disabled=buildStep===st.length-1; }
 }
-function setStep(i, fromScroll){ if(i===buildStep && fromScroll) return; const was=buildStep; buildStep=i; if(i>=0){ M().layers.forEach(([k])=>M().layerState[k]=true); renderLayers(); } applyLayers(); renderSteps();
-  if(i>=0) fitVisible(false, STEP_VIEWS[M().steps[i][2]]); else if(was>=0) fitAll();   /* step mode zooms to fit what each step shows */
+function setStep(i, fromScroll){ if(i===buildStep && fromScroll) return; const was=buildStep; stopAnim(); buildStep=i; showCaption(); if(i>=0){ M().layers.forEach(([k])=>M().layerState[k]=true); renderLayers(); } applyLayers(); renderSteps();
+  if(i>=0){ fitVisible(false, STEP_VIEWS[M().steps[i][2]]); playStep(i); } else if(was>=0) fitAll();   /* step mode zooms to fit what each step shows */
   if(i>=0 && !fromScroll) scrollStepIntoPanel(i); }
 /* put the current step's instructions at the top of the side panel (where the panel scrolls on its own, i.e. not on phones) */
 function scrollStepIntoPanel(i){
-  const panel=document.querySelector('.panel'), li=document.querySelectorAll('#steps li')[i];
+  const panel=document.querySelector('.panel'), li=document.querySelectorAll('#steps > li')[i];
   if(!panel||!li) return;
   if(getComputedStyle(panel).overflowY==='visible'){   /* phone: the page scrolls; land the step just under the pinned model and tabs */
     const bar=document.querySelector('.tabbar'), off=stage.getBoundingClientRect().height+(bar?bar.offsetHeight:0)+8;
-    progScrollUntil=performance.now()+900; window.scrollTo({top:Math.max(0,li.getBoundingClientRect().top+window.scrollY-off),behavior:reduceMotion?'auto':'smooth'}); return; }
+    progScrollUntil=performance.now()+1800; window.scrollTo({top:Math.max(0,li.getBoundingClientRect().top+window.scrollY-off),behavior:reduceMotion?'auto':'smooth'}); return; }
   const bar=document.querySelector('.tabbar'), off=(bar?bar.getBoundingClientRect().bottom-panel.getBoundingClientRect().top:0)+8;   /* land just under the sticky tab bar */
   const top=li.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-off;
-  progScrollUntil=performance.now()+900; panel.scrollTo({top:Math.max(0,top),behavior:reduceMotion?'auto':'smooth'});
+  progScrollUntil=performance.now()+1800; panel.scrollTo({top:Math.max(0,top),behavior:reduceMotion?'auto':'smooth'});
 }
 /* scrolling the steps list picks the step: the one whose instructions have reached the top (just under the tabs) */
-let progScrollUntil=0, stepScrollRaf=0;
+let stepScrollRaf=0;
 function stepFromScroll(){
   stepScrollRaf=0;
   if(!document.body.classList.contains('steps-on')||buildStep<0||performance.now()<progScrollUntil) return;
-  const panel=document.querySelector('.panel'), bar=document.querySelector('.tabbar'), lis=[...document.querySelectorAll('#steps li')];
+  const panel=document.querySelector('.panel'), bar=document.querySelector('.tabbar'), lis=[...document.querySelectorAll('#steps > li')];
   const phone=getComputedStyle(panel).overflowY==='visible';
   const line=(phone?stage.getBoundingClientRect().bottom:panel.getBoundingClientRect().top)+(bar?bar.getBoundingClientRect().bottom-(phone?stage.getBoundingClientRect().bottom:panel.getBoundingClientRect().top):0)+40;
   let k=0; lis.forEach((li,i)=>{ if(li.getBoundingClientRect().top<=line) k=i; });
@@ -1526,8 +1990,9 @@ function stepFromScroll(){
 }
 const onStepScroll=()=>{ if(!stepScrollRaf) stepScrollRaf=requestAnimationFrame(stepFromScroll); };
 window.addEventListener('scroll',onStepScroll,{passive:true});
+document.addEventListener('scrollend',()=>{ progScrollUntil=Math.min(progScrollUntil,performance.now()+150); },true);   /* a jump to a step is over once the scrolling stops */
 document.querySelector('.panel').addEventListener('scroll',onStepScroll,{passive:true});
-$('#steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.s; setStep(i);
+$('#steps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.s; if(i===buildStep){ fitVisible(false, STEP_VIEWS[M().steps[i][2]]); playStep(i,true); } else setStep(i);
   });
 $('#stepPrev').addEventListener('click',()=>setStep(Math.max(0,buildStep-1)));
 $('#stepNext').addEventListener('click',()=>setStep(Math.min(M().steps.length-1,buildStep+1)));
@@ -1555,7 +2020,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.c
   document.querySelector('.panel').classList.toggle('steps-mode', b.dataset.tab!=='summary');
   /* Build steps puts the model into step mode at step 1; leaving the tab shows the finished coop again */
   const wasSteps=document.body.classList.contains('steps-on');
-  document.body.classList.toggle('steps-on', b.dataset.tab==='steps'); resize();
+  document.body.classList.toggle('steps-on', b.dataset.tab==='steps'); resize(); openSizer(false);
   if(wasSteps && b.dataset.tab!=='steps' && getComputedStyle(document.querySelector('.panel')).overflowY==='visible'){   /* phone: back to the top of the page */
     window.scrollTo({top:0,behavior:'auto'}); }   /* the model, tabs and the new tab's top are all in view again */
   if(b.dataset.tab==='steps'){ if(buildStep<0) setStep(0); else scrollStepIntoPanel(buildStep); } else if(buildStep>=0) setStep(-1); else if(b.dataset.tab==='summary') fitAll(); });
@@ -1569,7 +2034,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',appl
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 applyTheme(); resize();
-setModel(location.hash.slice(1), false);
+setModel(location.hash.slice(1), false); syncSize();
 fitAll(true);   /* open framed to fit the coop */
 $('#load').remove();
 requestAnimationFrame(loop);

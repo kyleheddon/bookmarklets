@@ -1,5 +1,7 @@
 # Ten-Quail Coop
 
+> Sizes below are the original design. The page's **Adjust size** control changes the total width, sleeping box width, depth, box height and floor height, and everything else follows.
+
 Interactive 3D build model of an outdoor quail coop for up to ten birds. It's a 68″-wide (about 6′ with the legs), 2′-deep box on a stand under a steel shed roof that rests on its back edge, with a 35″ × 21″ sleeping box at one end (just over 5 sq ft, ½ sq ft per bird for ten) and two front doors (mesh for the run, plywood for the box).
 
 - **Outdoor coop** (`#rim`): built in this order:
@@ -7,15 +9,22 @@ Interactive 3D build model of an outdoor quail coop for up to ten birds. It's a 
   2–3. **Walls:** the front and back are built flat as 2×2 plate-and-stud walls (bottom plate, top plate, 15″ studs, all 2×2), stood on the floor frame and screwed down. The end walls are built flat the same way and screwed between them, and a top cross plate goes over the divider.
   3. **Divider:** plywood screwed to the middle studs, stopping ½″ behind the front so the box door closes against it.
   4. **Walls:** hardware cloth over the whole top and the run's end and back; plywood over the sleeping box's back and end.
-  5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims.
+  5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims. On the sleeping-box end the plywood holds the legs ½″ off the rim, so a ½″ plywood spacer goes behind the foot of each side brace to keep the brace lined up under the rim.
   6. **Roof:** steel on two square 2×2 purlins lying on the leg tops, which are cut at 15° (no table saw needed). The back purlin's low edge rests on the box's back top rail. There are no rafters or roof rails.
   7. **Doors:** both doors hinge along the bottom onto the front rim and drop open. Each is held shut by a 3″ barrel bolt at its top outer corner, and there are no door stops.
 
   The floor is 31″ up and the roof top is about 4′-10″, with the back of the roof resting on the box.
 
-Open `index.html` in a browser. You can drag to rotate the model, open the doors, and switch to framing only to see the frame and every screw. The shopping list, cut list, build steps and weight estimate are generated from the same geometry.
+Open `index.html` in a browser. You can drag to rotate the model, open the doors, and switch to framing only to see the frame and every screw. The shopping list, cut list, build steps and weight estimate are generated from the same geometry. Each build step lists its pieces, pencil marks and numbered sub-steps, and plays an animation of the whole sequence.
 
 `coop.html` is the same page without the document wrapper, which is the form used for publishing it as a Claude artifact.
+
+## How sizes, steps and animations fit together
+
+- **Sizes** live in `MODELS.rim.state` (inches), with limits in `SIZE`. `buildCoop` works everything out from them and returns the numbers the text needs in `ctx.g`. Never type a size that depends on them into the text; use `g`.
+- **Wide or deep coops** get extra parts: a floor joist every 18″ or less, a back stud and top cross plate every 36″ or less, and a third hinge on doors over 42″. The roof keeps its 15° slope at any depth.
+- **Steps** are `[title, g => ({marks, does}), key]`. `does` is the numbered list: `[short title, [details], [animation phases]]`.
+- **Animation phases** are names like `fl.joists`. In `buildCoop`, `an([phase, from, group], [phase, group])` tags the parts and screws that follow, and `mv(phase, group, seconds, pose)` moves a whole group, such as a wall being stood up. Every part and screw in a step that animates needs a tag, and every tag has to appear in that step's `does`.
 
 ## Checklist for changes (for AI assistants and reviewers)
 
@@ -35,6 +44,7 @@ These are the kinds of mistakes that have already slipped into this model. Check
 - **Each hinge and latch screw goes into solid wood behind it**, not into hardware cloth, and never into a door stop: that would screw the door shut.
 
 ### Gaps, overlaps and rodent-proofing
+- **Allow for the siding.** Anything fixed to the outside of the box end stands ½″ off the framing. A part that has to line up with the framing needs a spacer there.
 - **If the design has door stops, they form one unbroken run** around each opening on the top, bottom and latch side, meeting at the corners. With the door shut, the only gap left is the ⅛″ clearance around the door's edge.
 - **With the doors shut, no door part may overlap a stop or the frame.** Check this using bounding boxes in the scene (see Testing).
 - **Braces, cleats and stops must reach the parts they butt against.** On the outdoor coop the top side rails slope, so anything that meets them must be cut to the slope, not cut square at a fixed height.
@@ -70,4 +80,5 @@ These are the kinds of mistakes that have already slipped into this model. Check
 - **For geometry changes, also check numerically:**
   - Expose the scene.
   - Shut the doors.
+  - Repeat at the smallest and largest sizes, not just the original.
   - Compare bounding boxes of door parts against stops and the frame, looking for overlaps and gaps.
