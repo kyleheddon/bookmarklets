@@ -1068,9 +1068,14 @@ function buildCoop(cfg, ctx){
       for(const ys of [[0,T],[dh-T,dh]]) box(ctx,{...dm,name:'Run door rail (2×2)',x:[-dw+T,-T],y:ys,z:[0,dz],bom:lum(dw-2*T)});
       for(const y of [0.75,dh-0.75]){ sc('scr25',[-dw,y,dz/2],'-x',UR.pivot); sc('scr25',[0,y,dz/2],'x',UR.pivot); }
       fastN(ctx,'brad',8);
+      /* diagonal brace from the bottom corner by the divider up to the latch corner, flush with the frame on both faces. One screw through each stile into its end, clear of the corner and barrel bolt screws */
+      const br=[-dw+T,-T,T,dh-T], be=braceEnds(br,false);
+      an(['dr.r5',[0,0,8],'runDoor'],['dr.r6','runDoor']);
+      brace(ctx,'z',br,false,[0,dz],'Run door diagonal brace (2×2)',T,F,UR.pivot,'door','doors');
+      sc('scr25',[-dw,dh-T-0.6,dz/2],'-x',UR.pivot); sc('scr25',[0,T+0.6,dz/2],'x',UR.pivot);
       an(['dr.r3',null,'runDoor'],['dr.r4','runDoor']);
       meshPanel(ctx,{name:'Run door hardware cloth',axis:'z',at:dz+0.03,u:[-dw+0.1,-0.1],v:[0.1,dh-0.1],parent:UR.pivot,roll:'u-'});
-      { const z=dz+0.03, a=-dw+0.75, b=-0.75, c=0.75, d=dh-0.75; staples(ctx,[[[a,c,z],[b,c,z]],[[b,c,z],[b,d,z]],[[b,d,z],[a,d,z]],[[a,d,z],[a,c,z]]],'z',UR.pivot); } }   /* no diagonal brace: the frame and the stapled hardware cloth keep it square */
+      { const z=dz+0.03, a=-dw+0.75, b=-0.75, c=0.75, d=dh-0.75; staples(ctx,[[[a,c,z],[b,c,z]],[[b,c,z],[b,d,z]],[[b,d,z],[a,d,z]],[[a,d,z],[a,c,z]],[[be.A[0]+be.d[0],be.A[1]+be.d[1],z],[be.B[0]-be.d[0],be.B[1]-be.d[1],z]]],'z',UR.pivot); } }   /* all round the frame and along the brace */
     /* box door: hinged on the divider/middle post (left edge), latching at the box-end corner post */
     const BR=rig(ctx,[jB+g8,yDB+g8,0],'Sleeping box door','x',DROP);
     { const bw=bdw, dh=udh, bm={mat:'wood',layer:'doors',parent:BR.pivot};
@@ -1434,7 +1439,8 @@ MODELS.rim = (()=>{
         list:[[N(4),'in from each end: centre of each hinge'],...(g.hinges[0]>2?[[N(g.udw/2),'middle hinge on the run door']]:[]),...(g.hinges[1]>2?[[N(g.bdw/2),'middle hinge on the box door']]:[])]}],
       does:[
         ['Build the run door frame',['Finished size '+A2(g.udw,g.udh)+', ⅛″ clear all round.','Each corner: 2 brads, then 1 × 2½″ screw through the stile.'],['dr.r1','dr.r2']],
-        ['Staple mesh across its back',['Pulled tight: it keeps the door square.'],['dr.r3','dr.r4']],
+        ['Add the diagonal brace',['2×2, from the bottom corner by the divider up to the latch corner.','Check the frame is square, lay the 2×2 across it, mark both angled ends off the frame and cut.','Each end: 1 × 2½″ screw through the stile, '+N(0.6+1.5)+' from the door\'s edge. Predrill.'],['dr.r5','dr.r6']],
+        ['Staple mesh across its back',['Pulled tight, with staples all round the frame and along the brace.'],['dr.r3','dr.r4']],
         ['Build the box door',['Plywood '+A2(g.bdw,g.udh)+'.','2×2 frame on the inside, set '+N(0.5)+' in from the divider side, where the plywood laps the divider.','1¼″ screws through the plywood, about every 6″.'],['dr.b1','dr.b2','dr.b3']],
         ['Hinge both doors at the bottom',['Door leaf: 1¼″ deck screws.','Leaf on the bottom plate: the screws that came with it.'],['dr.hang','dr.h1','dr.h2']],
         ['Add the barrel bolts',['On the top rail, at the outer end.','Shut the door, mark where the bolt lands on the corner stud, and screw the keeper there.'],['dr.k1','dr.k2']],
@@ -1457,7 +1463,7 @@ MODELS.rim = (()=>{
     lede:g=>'A '+fIn(g.BH)+'-tall coop box on a 2×2 floor frame, on four pressure-treated 2×4 legs; the front pair run up past it to carry a steel shed roof whose back rests on the box. The coop is '+fFt(g.all)+' wide with the legs and '+fFt(g.L)+' deep; the sleeping box is '+fIn(g.box[0])+' × '+fIn(g.box[1])+' inside, '+g.boxArea.toFixed(1)+' sq ft, enough for '+g.birds+' quail at ½ sq ft each. The floor and top are hardware cloth throughout. The sleeping box is plywood on its back and end; the run is hardware cloth on its end and back. The roof is steel on 2×2 purlins. Two front doors that hinge at the bottom and drop open, each shut with a barrel bolt.',
     build:(cfg,ctx)=>buildCoop(Object.assign({},cfg,{outdoor:true,rim:true}),ctx),
     layers:[['framing','Framing'],['sheathing','Box plywood'],['mesh','Hardware cloth'],['roofing','Roofing'],['doors','Doors'],['hardware','Latches & hinges']],
-    uses:{'2x4':'','2x2':'Floor rims, wall plates and studs, middle posts, purlins, floor joists, door frames','1x2':'Door stops'},
+    uses:{'2x4':'','2x2':'Floor rims, wall plates and studs, middle posts, purlins, floor joists, door frames and the run door\'s brace','1x2':'Door stops'},
     ptUses:{'2x4':'Legs and knee braces'},
     specs:g=>[['Overall size',fIn(g.W+g.tb+3)+' wide (with the legs) × '+fIn(g.L+g.tb)+' deep; roof '+fIn(g.deck[0])+' × '+fIn(g.deck[1])],['Height',fFt(g.roofTop)+' at the front'],
       ['Box',fIn(g.BH)+' tall, floor '+fIn(g.yLF)+' off ground'],['Roof','rests on the box at the back, '+fIn(g.rise)+' above it at the front'],
