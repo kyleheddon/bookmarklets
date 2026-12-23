@@ -532,7 +532,7 @@ function staples(ctx, lines, dir, parent){
   const m=new THREE.InstancedMesh(new THREE.BoxGeometry(0.62,0.12,0.12), MAT.fast, pts.length), n=new THREE.Vector3(...FAST_DIRS[dir]), M4=new THREE.Matrix4();
   pts.forEach(([p,d],i)=>{ M4.makeBasis(d,n,d.clone().cross(n)).setPosition(p.x+n.x*0.05,p.y+n.y*0.05,p.z+n.z*0.05); m.setMatrixAt(i,M4); });
   m.frustumCulled=false;
-  Object.assign(m.userData,{layer:'fast',stepKey:ctx.st,name:'Fence staple',info:'Fastener',rawMat:MAT.fast,paintMat:MAT.fast,staples:pts.length});
+  Object.assign(m.userData,{layer:'fast',stepKey:ctx.st,name:'Fence staple',info:'Fastener',rawMat:MAT.fast,paintMat:MAT.fast,staples:pts.length,heads:pts.map(([p])=>p.toArray()),n:FAST_DIRS[dir]});
   tagPart(ctx,m,{layer:'fast'});
   (parent||ctx.root).add(m); ctx.parts.push(m);
 }
@@ -767,7 +767,7 @@ function buildCoop(cfg, ctx){
     ctx.st='endwalls';
     for(const xs of [[0,T],[W-T,W]]){
       const g=xs[0]?'boxEnd':'runEnd', sg=xs[0]?1:-1, xo=xs[0]?W:0, xc=(xs[0]+xs[1])/2;
-      mv('ew.stand',g,1.4,e=>mT(xo+sg*6*Math.min(1,(1-e)*2),mix(yR0,ft0,Math.min(1,e*2)),0).multiply(mR('Z',-sg*Math.PI/2*(1-Math.min(1,e*2)))).multiply(mT(-xo,-ft0,0)));
+      mv('ew.stand',g,1.4,e=>mT(xo+sg*12*Math.min(1,(1-e)*2),mix(yR0,ft0,Math.min(1,e*2)),0).multiply(mR('Z',-sg*Math.PI/2*(1-Math.min(1,e*2)))).multiply(mT(-xo,-ft0,0)));
       an(['ew.plates',[-sg*8,0,0],g]);
       B({...fr,name:'Bottom plate, end wall',x:xs,y:[ft0,ft0+T],z:[T,L-T],bom:lum(L-2*T)});
       B({...fr,name:'Top plate, end wall',x:xs,y:[boxTop-T,boxTop],z:[T,L-T],bom:lum(L-2*T)});
@@ -1050,10 +1050,11 @@ function buildCoop(cfg, ctx){
     /* run door: hinged on the middle post (right edge), latching at the run-end corner post */
     const DROP=-(Math.PI-0.1);   /* open, the doors hang straight down in front of the stand, tipped out just enough for the latch hardware to clear the knee braces */
     const UR=rig(ctx,[jR-g8,yDB+g8,0],'Run door','x',DROP);   /* drops open on bottom hinges */
-    /* both doors are put together in front of the coop, then moved into their openings */
-    for(const g of ['runDoor','boxDoor']) mv('dr.hang',g,1.1,e=>mT(0,0,-14*(1-e)));
+    /* both doors are put together lying flat in front of the coop, the side being worked on facing up (the run door's back, the box door's front), then tipped up into their openings */
+    mv('dr.hang','runDoor',1.3,e=>mT(0,0,-8*(1-e)).multiply(mR('X',-Math.PI/2*(1-e))));
+    mv('dr.hang','boxDoor',1.3,e=>mT(0,0,-(udh+8)*(1-e)).multiply(mR('X',Math.PI/2*(1-e))));
     { const dm={mat:'door',layer:'doors',parent:UR.pivot}, dw=udw, dh=udh;
-      an(['dr.r1',[0,0,-8],'runDoor'],['dr.r2','runDoor']);
+      an(['dr.r1',[0,0,8],'runDoor'],['dr.r2','runDoor']);
       for(const xs of [[-dw,-dw+T],[-T,0]]) box(ctx,{...dm,name:'Run door stile (2×2)',x:xs,y:[0,dh],z:[0,dz],bom:lum(dh)});
       for(const ys of [[0,T],[dh-T,dh]]) box(ctx,{...dm,name:'Run door rail (2×2)',x:[-dw+T,-T],y:ys,z:[0,dz],bom:lum(dw-2*T)});
       for(const y of [0.75,dh-0.75]){ sc('scr25',[-dw,y,dz/2],'-x',UR.pivot); sc('scr25',[0,y,dz/2],'x',UR.pivot); }
@@ -1493,7 +1494,7 @@ stage.prepend(renderer.domElement); renderer.domElement.tabIndex=0;
 const scene=new THREE.Scene(); scene.background=new THREE.Color();
 const camera=new THREE.PerspectiveCamera(32,1,1,3000);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true; controls.dampingFactor=0.09; controls.minDistance=40; controls.maxDistance=650; controls.maxPolarAngle=Math.PI-0.02;
+controls.enableDamping=true; controls.dampingFactor=0.09; controls.minDistance=14; controls.maxDistance=650; controls.maxPolarAngle=Math.PI-0.02;
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,0.62));
 const sun=new THREE.DirectionalLight(0xfff4e2,0.95); sun.position.set(80,160,120); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:20,far:500}); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.4; scene.add(sun);
@@ -1573,21 +1574,103 @@ let anim=null;
 function liftOf(i){ const k=M().steps.findIndex(st=>st[2]==='legs'); return i>=0&&i<k&&current?-current.g.yR0:0; }
 const clamp01=v=>Math.max(0,Math.min(1,v)), easeOut=e=>1-Math.pow(1-e,3), easeIO=e=>e*e*(3-2*e);
 function buildAnim(i){
-  const does=M().steps[i][1](current.g).does, mine=current.parts.filter(p=>p.userData.step===i), items=[], moves=[], subs=[]; let t=0.5;
+  const key0=M().steps[i][2], does=M().steps[i][1](current.g).does, mine=current.parts.filter(p=>p.userData.step===i), items=[], subs=[], shots=[]; let t=0.6;
+  /* moves whose turn has not come yet hold their groups where they start */
+  const moves=current.moves.filter(v=>STEP_OF[v.key.split('.')[0]]===key0).map(v=>({...v,t0:Infinity}));
+  const wide={...fitVisible(false,STEP_VIEWS[key0],true),wide:true}; let view=wide;
+  const shoot=(v,at,lead)=>{ if(v===view&&shots.length) return at; shots.push({...v,t0:at,lead}); view=v; return at+lead; };
+  shoot(wide,0,0.6);
+  anim={i,items,moves,subs,shots,t:0};   /* poseAnim() works on this while the timeline is being laid out, so each camera angle is judged against what is really in place by then */
+  mine.forEach(m=>{ if(m.userData.key) m.visible=false; });
   does.forEach(([title,,keys])=>{ const t0=t;
-    keys.forEach(key=>{ let end=t;
-      current.moves.filter(v=>v.key===key).forEach(v=>{ moves.push({...v,t0:t}); end=Math.max(end,t+v.dur); });
-      if(key==='dr.swing'){ moves.push({grp:'swing',t0:t,dur:2.6}); end=t+2.6; }
-      if(key.startsWith('paint.')){ const mat=MAT[key.slice(6)]; current.parts.filter(p=>p.userData.paintMat===mat&&p.userData.rawMat!==mat).forEach((m,j,a)=>{ const at=t+1.4*j/a.length; items.push({m,kind:'paint',t0:at,dur:0.01}); end=Math.max(end,at); }); }
-      const ps=mine.filter(p=>p.userData.key===key), n=ps.length;
-      ps.forEach((m,j)=>{ const u=m.userData, kind=u.roll?'roll':u.staples?'staples':u.shank?'screw':u.layer==='mark'?'mark':'part';
-        const dur={roll:1.5,staples:0.9,screw:0.6,mark:0.25,part:0.8}[kind], gap=kind==='roll'||kind==='staples'?0:Math.min({screw:0.16,mark:0.2,part:0.14}[kind],1.5/n);
-        items.push({m,kind,t0:t+j*gap,dur}); end=Math.max(end,t+j*gap+dur); });
-      if(end>t) t=end+0.15; });
+    keys.forEach(key=>{
+      const ps=mine.filter(p=>p.userData.key===key), kindOf=u=>u.roll?'roll':u.staples?'staples':u.shank?'screw':u.layer==='mark'?'mark':'part';
+      const scr=ps.filter(m=>m.userData.shank), rest=ps.filter(m=>!m.userData.shank), facing=rest.filter(m=>m.userData.staples||m.userData.roll||(key0==='mesh'&&m.userData.layer==='sheathing'));
+      /* parts and moves: from the step's own angle, except sheets and staples, which are watched from the side they go on */
+      if(rest.length||!scr.length){
+        if(facing.length){ anim.t=t; const G=poseAnim(), sh=clearView(facing.flatMap(m=>spots(m,G)),view,false); t=shoot(sh.view,t,0.7); }
+        else t=shoot(wide,t,0.6);
+        let end=t;
+        moves.filter(v=>v.key===key).forEach(v=>{ v.t0=t; end=Math.max(end,t+v.dur); });
+        if(key==='dr.swing'){ moves.push({grp:'swing',t0:t,dur:2.6}); end=t+2.6; }
+        if(key.startsWith('paint.')){ const mat=MAT[key.slice(6)]; current.parts.filter(p=>p.userData.paintMat===mat&&p.userData.rawMat!==mat).forEach((m,j,a)=>{ const at=t+1.4*j/a.length; items.push({m,kind:'paint',t0:at,dur:0.01}); end=Math.max(end,at); }); }
+        rest.forEach((m,j)=>{ const kind=kindOf(m.userData), dur={roll:1.5,staples:1.1,mark:0.25,part:0.8}[kind], gap=kind==='roll'||kind==='staples'?0:Math.min({mark:0.2,part:0.14}[kind],1.5/rest.length);
+          items.push({m,kind,t0:t+j*gap,dur}); end=Math.max(end,t+j*gap+dur); });
+        if(end>t) t=end+0.15; }
+      /* screws: one shot for each lot that can be seen from the same side, moving along with the driving when they are spread out */
+      [...new Set(scr.map(m=>m.userData.grp))].forEach(g=>{
+        let left=scr.filter(m=>m.userData.grp===g);
+        while(left.length){ anim.t=t; const G=poseAnim(), sh=clearView(left.flatMap(m=>spots(m,G)),view,true), n=sh.seen.length;
+          t=shoot(sh.view,t,0.7); const v=sh.view, run=Math.max(Math.min(1.6,0.16*(n-1)),v.span/42);
+          sh.seen.forEach((q,j)=>items.push({m:q.m,kind:'screw',t0:t+(v.path?run*v.cum[v.list.indexOf(q)]/v.span:n>1?run*j/(n-1):0),dur:0.6}));
+          if(sh.view.span) Object.assign(shots[shots.length-1],{from:t+0.2,run});
+          t+=run+0.75; left=left.filter(m=>!sh.seen.some(q=>q.m===m)); } }); });
     if(t===t0) t+=1.6;   /* nothing to show: leave time to read it */
     subs.push({title,t0,t1:t}); t+=0.35; });
-  return items.length||moves.length ? {i,items,moves,subs,t:0,end:t+0.3,playing:true,sub:-1} : null;
+  t=shoot(wide,t,0.7);
+  const ok=items.length||moves.length; anim=null;
+  return ok ? {i,items,moves,subs,shots,t:0,end:t+0.2,playing:true,sub:-1,shot:null} : null;
 }
+/* Where the fasteners (or the corners and middle of a sheet) are in the scene, and which way they face */
+function spots(m,G){
+  const u=m.userData, W=new THREE.Matrix4().copy(m.parent.matrixWorld); if(G[u.grp]) W.multiply(G[u.grp]);
+  const mk=(p,n,len)=>({m,p:new THREE.Vector3(...p).applyMatrix4(W),n:new THREE.Vector3(...n).transformDirection(W),len});
+  if(u.screw) return [mk(u.screw.p,u.screw.n,u.screw.len)];
+  if(u.staples) return u.heads.filter((_,i,a)=>i%Math.ceil(a.length/24)===0).map(p=>mk(p,u.n,0.5));
+  const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox(); const {min,max}=g.boundingBox, n=u.roll?u.roll.n.toArray():u.from, out=[];
+  for(const x of [0,0.5,1]) for(const y of [0,0.5,1]) for(const z of [0,0.5,1]) out.push(mk([mixN(min.x,max.x,x),mixN(min.y,max.y,y),mixN(min.z,max.z,z)],n,1));
+  return out;
+}
+/* The camera angle that shows the most of these spots with nothing in the way, close to where the camera already is.
+   follow: spots spread over more than about 20 to 34 inches (less on a phone) are not all fitted in; the camera travels along them instead. */
+const eyeRay=new THREE.Raycaster();
+function frameSpots(list,dir,follow){
+  const right=new THREE.Vector3(0,1,0).cross(dir).normalize(), up=dir.clone().cross(right).normalize(), H=Math.max(1,stage.clientHeight);
+  const vb=document.querySelector('.viewbar'), inset=vb?vb.offsetHeight+14:0, cap=48, ty=Math.tan(camera.fov*Math.PI/360), tx=ty*camera.aspect, tyu=ty*Math.max(0.4,(H-inset-cap)/H), WIN=Math.max(18,Math.min(34,22*camera.aspect));
+  const ext=v=>{ const a=list.map(q=>q.p.dot(v)); return [Math.min(...a),Math.max(...a)]; }, [x0,x1]=ext(right), [y0,y1]=ext(up), [z0,z1]=ext(dir);
+  const tall=WIN*0.8, travel=follow&&(x1-x0>WIN||y1-y0>tall), sx=travel?Math.min(x1-x0,WIN*0.6):x1-x0, sy=travel?Math.min(y1-y0,tall*0.5):y1-y0, d=Math.max((sx/2+5)/tx,(sy/2+5)/tyu)+(travel?0:(z1-z0)/2);
+  const at=(x,y,z)=>new THREE.Vector3().addScaledVector(right,x).addScaledVector(up,y-(d*ty/H)*(inset-cap)).addScaledVector(dir,z);
+  if(!travel) return {c:at((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),dir,d,span:0,list};
+  /* row by row, back and forth, like mowing a lawn */
+  const rows=[]; list.map(q=>({q,x:q.p.dot(right),y:q.p.dot(up),z:q.p.dot(dir)})).sort((a,b)=>b.y-a.y).forEach(o=>{ const row=rows.find(w=>Math.abs(w[0].z-o.z)<3&&w.some(k=>Math.abs(k.y-o.y)<4&&Math.abs(k.x-o.x)<14)); row?row.push(o):rows.push([o]); });
+  const order=rows.flatMap((w,i)=>w.sort((a,b)=>i%2?b.x-a.x:a.x-b.x)), path=order.map(o=>at(o.x,o.y,o.z)), cum=[0]; for(let i=1;i<path.length;i++) cum.push(cum[i-1]+path[i].distanceTo(path[i-1])+0.5);
+  return {c:path[0],path,cum,dir,d,span:cum[cum.length-1],list:order.map(o=>o.q)};
+}
+function clearView(list,prev,follow){
+  holder.updateMatrixWorld(true);
+  const solid=current.parts.filter(m=>m.visible&&/^(framing|sheathing|doors|roofing|hardware)$/.test(m.userData.layer));
+  const some=list.length>40?list.filter((_,i)=>i%Math.ceil(list.length/40)===0):list, o=new THREE.Vector3(), eye=new THREE.Vector3(), way=new THREE.Vector3();
+  /* checked from where the camera will really be when that one goes in */
+  const sees=(q,v)=>{ if(q.n.dot(v.dir)<0.2) return false;
+    eye.copy(v.c).addScaledVector(v.dir,v.d); if(v.path) eye.add(v.path[v.list.indexOf(q)]).sub(v.c);
+    for(const k of [0.25,q.len*0.7]){ o.copy(q.p).addScaledVector(q.n,k); way.copy(eye).sub(o); eyeRay.far=way.length(); eyeRay.set(o,way.normalize()); if(eyeRay.intersectObjects(solid,false).length) return false; } return true; };
+  let best=null;
+  for(const el of [-0.3,0.05,0.35,0.65,0.95,1.2]) for(let k=0;k<20;k++){ const az=k*Math.PI/10+0.15, dir=new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
+    const facing=some.filter(q=>q.n.dot(dir)>=0.2); if(!facing.length) continue;
+    const v=frameSpots(facing,dir,follow); if(v.c.y+dir.y*v.d<3) continue;   /* not from under the ground */
+    const n=facing.filter(q=>sees(q,v)); if(!n.length) continue;
+    const side=n.reduce((a,q)=>a+(q.n.dot(dir)>0.85||q.n.dot(dir)<0.35?0.6:1),0)/some.length;   /* partly side on is best: both the head and the shank show */
+    const score=side-0.12*dir.angleTo(prev.dir)-(el<0?0.05:0);
+    if(!best||score>best.score) best={score,dir,v}; }
+  if(!best) return {view:frameSpots(list,prev.dir,follow),seen:list,blind:true};
+  /* close in on the ones that show; moving the camera can hide one or two again, and those wait for the next shot */
+  let seen=list.filter(q=>sees(q,best.v)), view=best.v;
+  for(let i=0;i<5&&seen.length;i++){ const v=frameSpots(seen,best.dir,follow), still=seen.filter(q=>sees(q,v)); if(!still.length) break; view=v; if(still.length===seen.length) break; seen=still; }
+  if(!seen.length){ seen=list; view=frameSpots(list,best.dir,follow); }
+  seen=view.list.filter(q=>seen.includes(q));
+  return {view,seen};
+}
+/* the camera for this moment: swing round to the current shot, then hold it or travel along */
+function aimAnim(){
+  if(anim.free) return;
+  let s=null; for(const x of anim.shots) if(anim.t>=x.t0) s=x; if(!s) return;
+  if(anim.shot!==s){ anim.shot=s; const c=controls.target.clone(), v=camera.position.clone().sub(c), d=v.length(); anim.was={c,dir:v.normalize(),d}; }
+  const e=reduceMotion?1:easeIO(clamp01((anim.t-s.t0)/s.lead)), w=anim.was, c=s.c.clone(); if(s.path){ const k=clamp01((anim.t-s.from)/Math.max(0.01,s.run))*s.span; let i=s.cum.findIndex(v=>v>=k); if(i<1) i=1; c.copy(s.path[i-1]).lerp(s.path[i],(k-s.cum[i-1])/(s.cum[i]-s.cum[i-1])); }
+  const el0=Math.asin(clampU(w.dir.y)), el1=Math.asin(clampU(s.dir.y)), az0=Math.atan2(w.dir.x,w.dir.z); let da=Math.atan2(s.dir.x,s.dir.z)-az0; da=Math.atan2(Math.sin(da),Math.cos(da));
+  const az=az0+da*e, el=el0+(el1-el0)*e, d=w.d+(s.d-w.d)*e;
+  tween=null; controls.target.lerpVectors(w.c,c,e); camera.position.set(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az)).multiplyScalar(d).add(controls.target); dirty=true;
+}
+const clampU=v=>Math.max(-1,Math.min(1,v));
 const M1=new THREE.Matrix4(), M2=new THREE.Matrix4();
 function setPose(m,e,G){
   const f=m.userData.from, k=1-e; M1.makeTranslation(f?f[0]*k:0,f?f[1]*k:0,f?f[2]*k:0); if(G) M1.premultiply(G);
@@ -1604,21 +1687,21 @@ function setRoll(m,e){
 }
 function restPart(m){ const u=m.userData; setPose(m,1,null); if(u.shank) u.shank.visible=false; if(u.staples) m.count=u.staples; if(u.roll){ m.geometry.setDrawRange(0,Infinity); u.roll.mesh.visible=false; } }
 function poseAnim(){
-  const t=anim.t, G={}; let door=0;
+  const t=anim.t, G={}; let door=0, close=false; for(const x of anim.shots) if(t>=x.t0) close=!x.wide;   /* close up, the number labels would cover the screws */
   anim.moves.forEach(v=>{ const e=clamp01((t-v.t0)/v.dur);
     if(v.grp==='*') holder.position.y=mixN(-current.g.yR0,0,easeIO(e));
     else if(v.grp==='swing') door=Math.sin(Math.PI*easeIO(e));
     else if(!G[v.grp]||t>=v.t0) G[v.grp]=v.pose(easeIO(e)); });
   anim.items.forEach(({m,kind,t0,dur})=>{ const u=m.userData, e=clamp01((t-t0)/dur);
     if(kind==='paint'){ m.material=e>0?u.paintMat:u.rawMat; m.children.forEach(c=>{ if(c.isLineSegments) c.material=e>0&&c.userData.painted?PAINT_EDGE:EDGE_MAT; }); return; }
-    m.visible=u.vis&&(e>0);
+    m.visible=u.vis&&(e>0)&&!(m.isSprite&&close);
     if(!m.visible) return;
     setPose(m, kind==='screw'?easeIO(e):kind==='part'?easeOut(e):1, G[u.grp]);
     if(u.shank) u.shank.visible=e<1;
     if(u.roll) setRoll(m,easeIO(e));
     if(u.staples) m.count=Math.ceil(u.staples*e); });
   doorT=door; current.pivots.forEach(d=>{ d.p.rotation[d.axis]=d.open*doorT; });
-  dirty=true;
+  dirty=true; return G;
 }
 const mixN=(a,b,e)=>a+(b-a)*e;
 /* leave everything as it is at the end of the step */
@@ -1638,7 +1721,7 @@ function showCaption(){
 function tickAnim(dt){
   if(!anim||!anim.playing) return;
   anim.t+=dt; if(anim.t>=anim.end){ stopAnim(); return; }
-  poseAnim(); const k=anim.subs.findIndex(x=>anim.t<x.t1+0.35); if(k!==anim.sub){ anim.sub=k; showCaption(); }
+  poseAnim(); aimAnim(); const k=anim.subs.findIndex(x=>anim.t<x.t1+0.35); if(k!==anim.sub){ anim.sub=k; showCaption(); }
 }
 $('#capBtn').addEventListener('click',()=>{ if(!anim) playStep(buildStep,true); else { anim.playing=!anim.playing; showCaption(); } });
 
@@ -1656,7 +1739,7 @@ const STEP_VIEWS={floor:[0.32,0.62,1], frames:[0.6,0.5,0.85], endwalls:[-0.6,0.5
   mesh:[0.8,0.55,0.5], legs:[0.65,0.22,0.8], roof:[0.55,0.75,0.75], doors:[0.2,0.35,1], paint:[0.62,0.4,0.68], place:[0.62,0.3,0.68]};
 /* Frame what is showing: from the given angle (or the current one), centre on the visible parts and zoom so their outline fills
    the clear area above the controls along the bottom of the view. */
-function fitVisible(instant, dirIn){
+function fitVisible(instant, dirIn, only){
   if(!current) return;
   const y0=holder.position.y; holder.position.y=liftOf(buildStep);   /* frame the end of the step, even if the box is still on its way up */
   holder.updateMatrixWorld(true);
@@ -1689,6 +1772,7 @@ function fitVisible(instant, dirIn){
   }
   const wpp=2*d*ty/H;   /* world units per pixel at the target: shift down so the outline sits centred above the controls */
   const c=c0.clone().addScaledVector(right,cx).addScaledVector(up,cy-wpp*(inset-cap)/2);
+  if(only) return {c,dir,d};
   const to=c.clone().addScaledVector(dir,d);
   if(instant||reduceMotion){ camera.position.copy(to); controls.target.copy(c); tween=null; dirty=true; return; }
   tween={from:camera.position.clone(), to, tf:controls.target.clone(), tt:c.clone(), t0:performance.now()};
@@ -2022,7 +2106,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.c
 $('#openDoors').addEventListener('change',e=>{ runtime.open=e.target.checked; dirty=true; });
 $('#showPerson').addEventListener('change',e=>{ person.visible=e.target.checked; dirty=true;
   if(person.visible||buildStep>=0) fitVisible(); else fitAll(); });   /* zoom to fit the person too, and back again when it is hidden */
-controls.addEventListener('start',()=>{ tween=null; });
+controls.addEventListener('start',()=>{ tween=null; if(anim) anim.free=true; });   /* once the viewer turns the model, the camera is theirs until the next play */
 window.addEventListener('hashchange',()=>setModel(location.hash.slice(1), false));
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
