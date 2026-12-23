@@ -11,7 +11,7 @@ Interactive 3D build model of an outdoor quail coop for up to ten birds. It's a 
   4. **Walls:** hardware cloth over the whole top and the run's end and back; plywood over the sleeping box's back and end.
   5. **Legs:** pressure-treated 2×4 legs outside the ends, running up to the roof, with 45° knee braces to the rims. On the sleeping-box end the plywood holds the legs ½″ off the rim, so a ½″ plywood spacer goes behind the foot of each side brace to keep the brace lined up under the rim. The back legs go on with the coop lying on its front, and the front legs with it lying on its back.
   6. **Roof:** steel on two square 2×2 purlins lying on the leg tops, which are cut at 15° (no table saw needed). The back purlin's low edge rests on the box's back top rail. There are no rafters or roof rails.
-  7. **Doors:** both doors hinge along the bottom onto the front rim and drop open. Each is held shut by a 3″ barrel bolt at its top outer corner, and there are no door stops.
+  7. **Doors:** both doors hinge along the bottom onto the front rim and drop open. Each is held shut by a 3″ barrel bolt at its top outer corner, and there are no door stops. The mesh door has a 2×2 diagonal brace from the bottom corner by the divider up to the latch corner.
 
   The floor is 31″ up and the roof top is about 4′-10″, with the back of the roof resting on the box.
 
